@@ -22,7 +22,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
     body { background-color: var(--bg); color: var(--text-main); padding-bottom: 30px; }
 
-    /* Header */
     .header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: white;
@@ -32,7 +31,7 @@
       align-items: center;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
     }
-    .header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+    .header h1 { font-size: 1.25rem; font-weight: 600; }
     .status { font-size: 0.78rem; opacity: 0.95; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; display: inline-block; flex-shrink: 0; }
     .dot.ok { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
@@ -47,14 +46,10 @@
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      white-space: nowrap;
-      transition: 0.2s;
     }
-    .btn-refresh:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.3); }
 
     .container { max-width: 680px; margin: -12px auto 0; padding: 0 12px; }
 
-    /* Card Box */
     .card {
       background: var(--card);
       border-radius: 16px;
@@ -64,7 +59,6 @@
       border: 1px solid rgba(226, 232, 240, 0.7);
     }
 
-    /* Filters */
     .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .filter-group label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
     .filter-group select, .filter-group input {
@@ -77,9 +71,7 @@
       color: var(--text-main);
       outline: none;
     }
-    .filter-group select:focus, .filter-group input:focus { border-color: var(--primary-light); background: #fff; }
 
-    /* KPI Row */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-card {
       background: var(--card);
@@ -88,13 +80,12 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       border: 1px solid rgba(226, 232, 240, 0.7);
     }
-    .kpi-title { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; white-space: nowrap; }
-    .kpi-val { font-size: 1.05rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-title { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 1.05rem; font-weight: 700; }
     .val-blue { color: var(--primary); }
     .val-green { color: var(--green); }
     .val-orange { color: var(--orange); }
 
-    /* Chart Section */
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .chart-title { font-size: 0.95rem; font-weight: 600; }
     .seg-control { display: flex; background: #f1f5f9; padding: 3px; border-radius: 9px; }
@@ -105,15 +96,13 @@
     .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     .chart-wrap { position: relative; height: 220px; width: 100%; }
 
-    /* Tabs */
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     .tab-btn {
       border: none; background: transparent; padding: 8px 4px; font-size: 0.82rem;
-      border-radius: 9px; color: var(--text-muted); font-weight: 500; cursor: pointer; transition: 0.2s;
+      border-radius: 9px; color: var(--text-muted); font-weight: 500; cursor: pointer;
     }
     .tab-btn.active { background: #fff; color: var(--primary); font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
 
-    /* Data List */
     .list-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 4px; border-bottom: 1px solid var(--border);
@@ -129,8 +118,7 @@
     .item-right { text-align: right; white-space: nowrap; }
     .item-price { font-size: 0.92rem; font-weight: 600; color: var(--primary); }
     .item-qty { font-size: 0.74rem; color: var(--green); margin-top: 2px; }
-
-    .empty-state { text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
+    .empty-state { text-align: center; padding: 24px 10px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -140,11 +128,10 @@
       <h1>All For Pet Dashboard</h1>
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">กำลังเชื่อมต่อ Google Sheet...</span></div>
     </div>
-    <button class="btn-refresh" onclick="loadSheetData()">↻ รีเฟรช</button>
+    <button class="btn-refresh" onclick="initDashboard()">↻ รีเฟรช</button>
   </div>
 
   <div class="container">
-    <!-- ตัวกรอง -->
     <div class="card">
       <div class="filter-grid">
         <div class="filter-group">
@@ -172,7 +159,6 @@
       </div>
     </div>
 
-    <!-- สรุปตัวเลข 3 ช่อง -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-title">ยอดขายรวม (บาท)</div>
@@ -188,7 +174,6 @@
       </div>
     </div>
 
-    <!-- กราฟยอดขาย -->
     <div class="card">
       <div class="chart-header">
         <div class="chart-title">กราฟยอดขาย (บาท)</div>
@@ -202,14 +187,12 @@
       </div>
     </div>
 
-    <!-- แท็บสลับข้อมูล -->
     <div class="tabs">
       <button class="tab-btn active" id="tabStore" onclick="switchTab('store')">ตามร้านค้า</button>
       <button class="tab-btn" id="tabProduct" onclick="switchTab('product')">ตามสินค้า</button>
       <button class="tab-btn" id="tabBill" onclick="switchTab('bill')">รายการบิล</button>
     </div>
 
-    <!-- รายการข้อมูล -->
     <div class="card" id="listContainer">
       <div class="empty-state">กำลังโหลดข้อมูล...</div>
     </div>
@@ -225,36 +208,48 @@
     let currentTab = 'store';
     let chartInstance = null;
 
-    // รับข้อมูล JSONP จาก Google Sheets
-    window.google = {
-      visualization: {
-        Query: {
-          setResponse: function(res) {
-            if (!res || res.status === 'error') {
-              showPermissionError();
-              return;
-            }
-            parseSheetData(res.table);
-          }
-        }
-      }
-    };
-
     function setStatus(type, text) {
       const dot = document.getElementById('statusDot');
       dot.className = 'dot ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
       document.getElementById('statusText').innerText = text;
     }
 
-    function showPermissionError() {
-      setStatus('err', 'ดึงข้อมูลไม่สำเร็จ (ติดสิทธิ์การแชร์)');
-      document.getElementById('listContainer').innerHTML = `
-        <div class="empty-state">
-          <b>ไม่สามารถดึงข้อมูลจาก Google Sheet ได้</b><br>
-          กรุณาเปิดไฟล์ Google Sheet > กดปุ่ม <b>แชร์ (Share)</b> มุมขวาบน > เปลี่ยนการเข้าถึงทั่วไปเป็น <b>"ทุกคนที่มีลิงก์" (Anyone with the link)</b> แล้วกดปุ่มรีเฟรชครับ
-        </div>
-      `;
+    function showError(msg) {
+      setStatus('err', 'เชื่อมต่อไม่สำเร็จ');
+      document.getElementById('listContainer').innerHTML =
+        '<div class="empty-state"><b>' + msg + '</b><br>ตรวจสอบว่าใน Google Sheet กดปุ่ม <b>แชร์ (Share)</b> และตั้งค่าเป็น <b>"ทุกคนที่มีลิงก์" (Anyone with the link)</b> แล้วหรือยังครับ</div>';
     }
 
-    function loadSheetData() {
-      setStatus('', 'กำลังอัปเดตข้อมูล...');
+    async function initDashboard() {
+      setStatus('', 'กำลังดึงข้อมูลล่าสุด...');
+      const url = 'https://google.com' + SHEET_ID + '/gviz/tq?tqx=out:json&gid=' + GID + '&t=' + Date.now();
+
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);/);
+        if (!match) {
+          showError('ไม่สามารถอ่านข้อมูลได้ (อาจติดสิทธิ์การแชร์ไฟล์)');
+          return;
+        }
+        const json = JSON.parse(match[1]);
+        if (json.status === 'error') {
+          showError('Google Sheet แจ้งข้อผิดพลาดในการเข้าถึงข้อมูล');
+          return;
+        }
+        processTable(json.table);
+      } catch (e) {
+        loadViaScript(url);
+      }
+    }
+
+    function loadViaScript(url) {
+      window.google = {
+        visualization: {
+          Query: {
+            setResponse: function(json) {
+              if (!json || json.status === 'error') {
+                showError('ไม่สามารถดึงข้อมูลได้ กรุณาเช็กสิทธิ์แชร์ไฟล์ Google Sheet');
+                return;
+              }
+              processTable(json.table);
