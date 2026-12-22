@@ -2,56 +2,55 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>All For Pet - Sales 2026</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
-  header { background: linear-gradient(135deg, #3730a3, #2563eb); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-  .wrap { max-width: 480px; margin: 0 auto; }
-  .h-row { display: flex; justify-content: space-between; align-items: center; }
-  h1 { font-size: 18px; font-weight: 700; }
-  .sub { font-size: 12px; color: #dbeafe; margin-top: 2px; }
-  .btn-re { background: rgba(255,255,255,0.22); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  main { padding: 14px 12px 0; display: flex; flex-direction: column; gap: 12px; }
-  .card { background: #fff; border-radius: 16px; padding: 14px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-  .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .f-grid + .f-grid { margin-top: 8px; }
-  label { display: block; font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
-  select, input { width: 100%; font-size: 12px; padding: 8px 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; outline: none; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .kpi { background: #fff; border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
-  .kpi-t { font-size: 11px; color: #64748b; }
-  .kpi-v { font-size: 15px; font-weight: 700; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .c-blue { color: #4338ca; } .c-green { color: #059669; } .c-amber { color: #d97706; }
-  .ch-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .ch-title { font-size: 13px; font-weight: 700; color: #334155; }
-  .seg { display: flex; background: #e2e8f0; padding: 2px; border-radius: 8px; }
-  .seg-b { border: none; background: transparent; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #475569; border-radius: 6px; cursor: pointer; }
-  .seg-b.on { background: #fff; color: #4338ca; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-  .ch-box { width: 100%; height: 215px; }
-  canvas { width: 100%; height: 100%; display: block; }
-  .tabs { display: flex; background: #e2e8f0; padding: 3px; border-radius: 12px; }
-  .tab { flex: 1; border: none; background: transparent; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #475569; border-radius: 9px; cursor: pointer; }
-  .tab.on { background: #fff; color: #4338ca; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .list { display: flex; flex-direction: column; gap: 8px; }
-  .row-card { background: #fff; border-radius: 14px; padding: 12px 14px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .r-left { min-width: 0; flex: 1; }
-  .r-right { text-align: right; flex-shrink: 0; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #eef2ff; color: #4338ca; margin-right: 4px; }
-  .tag-g { background: #ecfdf5; color: #059669; }
-  .tag-s { background: #f1f5f9; color: #475569; }
-  .r-title { font-size: 13px; font-weight: 700; color: #1e293b; margin-top: 4px; line-height: 1.35; }
-  .r-sub { font-size: 11px; color: #64748b; margin-top: 3px; }
-  .r-amt { font-size: 14px; font-weight: 700; color: #4338ca; }
-  .r-qty { font-size: 11px; color: #475569; margin-top: 2px; }
-  .r-free { font-size: 10px; color: #d97706; font-weight: 600; margin-top: 1px; }
-  .msg { text-align: center; padding: 24px 16px; font-size: 13px; color: #64748b; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; }
-  .err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; text-align: left; line-height: 1.6; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:40px}
+header{background:linear-gradient(135deg,#3730a3,#2563eb);color:#fff;padding:16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.wrap{max-width:480px;margin:0 auto}
+.h-row{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:18px;font-weight:700}
+.sub{font-size:12px;color:#dbeafe;margin-top:2px}
+.btn-re{background:rgba(255,255,255,.22);color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+main{padding:14px 12px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f-grid+.f-grid{margin-top:8px}
+label{display:block;font-size:11px;color:#64748b;font-weight:600;margin-bottom:4px}
+select,input{width:100%;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;outline:none}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:#fff;border-radius:14px;padding:12px 10px;border:1px solid #e2e8f0}
+.kpi-t{font-size:11px;color:#64748b}
+.kpi-v{font-size:15px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-blue{color:#4338ca}.c-green{color:#059669}.c-amber{color:#d97706}
+.ch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch-title{font-size:13px;font-weight:700;color:#334155}
+.seg{display:flex;background:#e2e8f0;padding:2px;border-radius:8px}
+.seg-b{border:none;background:transparent;padding:4px 10px;font-size:11px;font-weight:600;color:#475569;border-radius:6px;cursor:pointer}
+.seg-b.on{background:#fff;color:#4338ca;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ch-box{width:100%;height:215px}
+canvas{width:100%;height:100%;display:block}
+.tabs{display:flex;background:#e2e8f0;padding:3px;border-radius:12px}
+.tab{flex:1;border:none;background:transparent;padding:8px 4px;font-size:12px;font-weight:600;color:#475569;border-radius:9px;cursor:pointer}
+.tab.on{background:#fff;color:#4338ca;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row-card{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.r-left{min-width:0;flex:1}
+.r-right{text-align:right;flex-shrink:0}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#eef2ff;color:#4338ca;margin-right:4px}
+.tag-g{background:#ecfdf5;color:#059669}
+.tag-s{background:#f1f5f9;color:#475569}
+.r-title{font-size:13px;font-weight:700;color:#1e293b;margin-top:4px;line-height:1.35}
+.r-sub{font-size:11px;color:#64748b;margin-top:3px}
+.r-amt{font-size:14px;font-weight:700;color:#4338ca}
+.r-qty{font-size:11px;color:#475569;margin-top:2px}
+.r-free{font-size:10px;color:#d97706;font-weight:600;margin-top:1px}
+.msg{text-align:center;padding:24px 16px;font-size:13px;color:#64748b;background:#fff;border-radius:14px;border:1px solid #e2e8f0}
+.err{background:#fef2f2;color:#b91c1c;border-color:#fecaca;text-align:left;line-height:1.6}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap h-row">
     <div>
@@ -61,7 +60,6 @@
     <button class="btn-re" onclick="loadData()">↻ รีเฟรช</button>
   </div>
 </header>
-
 <main class="wrap">
   <section class="card">
     <div class="f-grid">
@@ -73,13 +71,11 @@
       <div><label>ค้นหาร้านค้า</label><input type="text" id="fStore" oninput="filterAll()" placeholder="พิมพ์ชื่อร้าน..."></div>
     </div>
   </section>
-
   <section class="kpis">
     <div class="kpi"><div class="kpi-t">ยอดขายรวม (บาท)</div><div id="kSales" class="kpi-v c-blue">0</div></div>
     <div class="kpi"><div class="kpi-t">จำนวนขาย (กล่อง)</div><div id="kQty" class="kpi-v c-green">0</div></div>
     <div class="kpi"><div class="kpi-t">ของแถม (กล่อง)</div><div id="kFree" class="kpi-v c-amber">0</div></div>
   </section>
-
   <section class="card">
     <div class="ch-head">
       <div class="ch-title">กราฟวิเคราะห์ยอดขาย (บาท)</div>
@@ -90,116 +86,111 @@
     </div>
     <div class="ch-box"><canvas id="chartCanvas"></canvas></div>
   </section>
-
   <div class="tabs">
     <button id="tStore" class="tab on" onclick="setTab('store')">สรุปตามร้านค้า</button>
     <button id="tProd" class="tab" onclick="setTab('product')">สรุปตามสินค้า</button>
     <button id="tBill" class="tab" onclick="setTab('detail')">รายการบิล</button>
   </div>
-
-  <section id="listBox" class="list">
-    <div class="msg">กำลังโหลดข้อมูล...</div>
-  </section>
+  <section id="listBox" class="list"><div class="msg">กำลังโหลดข้อมูล...</div></section>
 </main>
-
 <script>
-  var sheetId = "1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
-  var gid = "1280501315";
-  var csvUrl = "//docs.google.com/spreadsheets/d/" + sheetId + "/gviz/tq?tqx=out:csv&gid=" + gid;
+const SHEET_ID = "1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
+const GID = "1280501315";
+const CSV_URL = "//docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&gid=" + GID;
 
-  var allRows = [];
-  var viewRows = [];
-  var activeTab = "store";
-  var chartType = "series";
+let allRows = [], viewRows = [], activeTab = "store", chartType = "series";
 
-  function parseCSV(str) {
-    var rows = [], row = [], val = "", q = false;
-    for (var i = 0; i < str.length; i++) {
-      var c = str[i], n = str[i + 1];
-      if (q) {
-        if (c === '"' && n === '"') { val += '"'; i++; }
-        else if (c === '"') { q = false; }
-        else { val += c; }
-      } else {
-        if (c === '"') { q = true; }
-        else if (c === ',') { row.push(val.trim()); val = ""; }
-        else if (c === '\r' && n === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-        else if (c === '\n' || c === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
-        else { val += c; }
-      }
+function parseCSV(str) {
+  const rows = []; let row = [], val = "", q = false;
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i], n = str[i + 1];
+    if (q) {
+      if (c === '"' && n === '"') { val += '"'; i++; }
+      else if (c === '"') q = false;
+      else val += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ',') { row.push(val.trim()); val = ""; }
+      else if (c === '\r' && n === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
+      else if (c === '\n' || c === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
+      else val += c;
     }
-    if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
-    if (rows.length < 2) return [];
-    var head = rows[0];
-    var out = [];
-    for (var r = 1; r < rows.length; r++) {
-      var obj = {};
-      for (var k = 0; k < head.length; k++) { obj[head[k]] = rows[r][k] || ""; }
-      out.push(obj);
-    }
-    return out;
   }
+  if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
+  if (rows.length < 2) return [];
+  const head = rows[0];
+  return rows.slice(1).map(r => {
+    const obj = {};
+    head.forEach((h, k) => obj[h] = r[k] || "");
+    return obj;
+  });
+}
 
-  function toNum(v) {
-    if (!v || v === "-" || String(v).trim() === "") return 0;
-    var n = parseFloat(String(v).replace(/,/g, "").trim());
-    return isNaN(n) ? 0 : n;
-  }
+const toNum = v => (!v || v === "-" || String(v).trim() === "") ? 0 : (parseFloat(String(v).replace(/,/g, "").trim()) || 0);
+const fmt = (n, d = 0) => n.toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
+const mk = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  return e;
+};
 
-  function fmt(n, d) {
-    return n.toLocaleString("th-TH", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
-  }
+function loadData() {
+  document.getElementById("statusTxt").textContent = "กำลังดึงข้อมูลจาก Google Sheet...";
+  fetch(CSV_URL)
+    .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
+    .then(txt => {
+      if (txt.trim().startsWith("<!DOCTYPE") || txt.includes("ServiceLogin")) throw new Error("NOT_PUBLIC");
+      allRows = parseCSV(txt).filter(r => r["ชื่อลูกค้า"] && r["รายการสินค้า"]);
+      initDropdowns();
+      filterAll();
+      const d = new Date();
+      document.getElementById("statusTxt").textContent = "อัปเดตล่าสุด: " + d.toLocaleDateString("th-TH") + " " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+    })
+    .catch(err => {
+      document.getElementById("statusTxt").textContent = "เชื่อมต่อไม่สำเร็จ";
+      const box = document.getElementById("listBox");
+      box.innerHTML = "";
+      const errDiv = mk("div", "msg err");
+      errDiv.appendChild(mk("strong", "", "ไม่สามารถดึงข้อมูลได้ (" + err.message + ")"));
+      errDiv.appendChild(mk("p", "", "กรุณาตรวจสอบว่าไฟล์ Google Sheet เปิดแชร์เป็น 'ทุกคนที่มีลิงก์ (Anyone with the link)' แล้ว"));
+      box.appendChild(errDiv);
+    });
+}
 
-  function mk(tag, cls, txt) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (txt !== undefined && txt !== null) e.textContent = txt;
-    return e;
-  }
+function initDropdowns() {
+  const uniq = col => [...new Set(allRows.map(r => r[col]).filter(Boolean))];
+  fillOpt("fMonth", uniq("เดือน"), "ทุกเดือน");
+  fillOpt("fSale", uniq("พนักงานขาย"), "ทุกคน");
+  fillOpt("fSeries", uniq("Series"), "ทุก Series");
+}
 
-  function loadData() {
-    document.getElementById("statusTxt").textContent = "กำลังดึงข้อมูลจาก Google Sheet...";
-    fetch(csvUrl)
-      .then(function(res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.text();
-      })
-      .then(function(txt) {
-        if (txt.trim().indexOf("<!DOCTYPE") === 0 || txt.indexOf("ServiceLogin") !== -1) {
-          throw new Error("NOT_PUBLIC");
-        }
-        var parsed = parseCSV(txt);
-        allRows = parsed.filter(function(r) { return r["ชื่อลูกค้า"] && r["รายการสินค้า"]; });
-        initDropdowns();
-        filterAll();
-        var d = new Date();
-        document.getElementById("statusTxt").textContent =
-          "อัปเดตล่าสุด: " + d.toLocaleDateString("th-TH") + " " +
-          d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
-      })
-      .catch(function(err) {
-        document.getElementById("statusTxt").textContent = "เชื่อมต่อไม่สำเร็จ";
-        var box = document.getElementById("listBox");
-        box.innerHTML = "";
-        var errDiv = mk("div", "msg err");
-        errDiv.appendChild(mk("strong", "", "ไม่สามารถดึงข้อมูลได้ (" + err.message + ")"));
-        errDiv.appendChild(mk("p", "", "กรุณาตรวจสอบว่าไฟล์ Google Sheet เปิดแชร์เป็น 'ทุกคนที่มีลิงก์ (Anyone with the link)' แล้ว"));
-        box.appendChild(errDiv);
-      });
-  }
+function fillOpt(id, items, defText) {
+  const sel = document.getElementById(id), cur = sel.value;
+  sel.innerHTML = "";
+  const o0 = mk("option", "", defText); o0.value = "ALL"; sel.appendChild(o0);
+  items.forEach(it => { const o = mk("option", "", it); o.value = it; sel.appendChild(o); });
+  if (items.includes(cur)) sel.value = cur;
+}
 
-  function initDropdowns() {
-    fillOpt("fMonth", uniqueVals("เดือน"), "ทุกเดือน");
-    fillOpt("fSale", uniqueVals("พนักงานขาย"), "ทุกคน");
-    fillOpt("fSeries", uniqueVals("Series"), "ทุก Series");
-  }
+function filterAll() {
+  const m = document.getElementById("fMonth").value;
+  const sp = document.getElementById("fSale").value;
+  const sr = document.getElementById("fSeries").value;
+  const st = document.getElementById("fStore").value.toLowerCase().trim();
 
-  function uniqueVals(col) {
-    var s = {}, arr = [];
-    for (var i = 0; i < allRows.length; i++) {
-      var v = allRows[i][col];
-      if (v && !s[v]) { s[v] = true; arr.push(v); }
-    }
-    return arr;
-  }
+  viewRows = allRows.filter(r => {
+    const name = (r["ชื่อร้านค้า"] || r["ชื่อลูกค้า"] || "").toLowerCase();
+    return (m === "ALL" || r["เดือน"] === m) && (sp === "ALL" || r["พนักงานขาย"] === sp) && (sr === "ALL" || r["Series"] === sr) && (!st || name.includes(st));
+  });
 
+  let sSales = 0, sQty = 0, sFree = 0;
+  viewRows.forEach(r => {
+    sSales += toNum(r["ยอดขาย"]);
+    sQty += toNum(r["จำนวน"]);
+    sFree += toNum(r["ของแถม"]);
+  });
+  document.getElementById("kSales").textContent = fmt(sSales, 2);
+  document.getElementById("kQty").textContent = fmt(sQty, 0);
+  document.getElementById("kFree").textContent = fmt(sFree, 0);
+  drawChart();
