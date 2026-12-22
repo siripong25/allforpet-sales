@@ -5,192 +5,175 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>All For Pet - Sales 2026</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:#f1f5f9;color:#1e293b;padding-bottom:40px}
-header{background:linear-gradient(135deg,#3730a3,#2563eb);color:#fff;padding:16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.wrap{max-width:480px;margin:0 auto}
-.h-row{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:18px;font-weight:700}
-.sub{font-size:12px;color:#dbeafe;margin-top:2px}
-.btn-re{background:rgba(255,255,255,.22);color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-main{padding:14px 12px 0;display:flex;flex-direction:column;gap:12px}
-.card{background:#fff;border-radius:16px;padding:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.f-grid+.f-grid{margin-top:8px}
-label{display:block;font-size:11px;color:#64748b;font-weight:600;margin-bottom:4px}
-select,input{width:100%;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;outline:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:32px}
+header{background:linear-gradient(135deg,#3730a3,#2563eb);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.w{max-width:480px;margin:0 auto}
+.hr{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:17px}
+.sub{font-size:11px;color:#dbeafe;margin-top:2px}
+button{cursor:pointer;border:none;font-family:inherit}
+.btn-r{background:rgba(255,255,255,.22);color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600}
+main{padding:12px 12px 0;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:14px;padding:12px;border:1px solid #e2e8f0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fg+.fg{margin-top:8px}
+label{display:block;font-size:11px;color:#64748b;font-weight:600;margin-bottom:3px}
+select,input{width:100%;font-size:12px;padding:7px 9px;border-radius:9px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi{background:#fff;border-radius:14px;padding:12px 10px;border:1px solid #e2e8f0}
-.kpi-t{font-size:11px;color:#64748b}
-.kpi-v{font-size:15px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c-blue{color:#4338ca}.c-green{color:#059669}.c-amber{color:#d97706}
-.ch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ch-title{font-size:13px;font-weight:700;color:#334155}
+.kpi{background:#fff;border-radius:12px;padding:10px;border:1px solid #e2e8f0}
+.kt{font-size:11px;color:#64748b}
+.kv{font-size:15px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb{color:#4338ca}.cg{color:#059669}.ca{color:#d97706}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ct{font-size:13px;font-weight:700}
 .seg{display:flex;background:#e2e8f0;padding:2px;border-radius:8px}
-.seg-b{border:none;background:transparent;padding:4px 10px;font-size:11px;font-weight:600;color:#475569;border-radius:6px;cursor:pointer}
-.seg-b.on{background:#fff;color:#4338ca;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.ch-box{width:100%;height:215px}
+.sb{background:transparent;padding:4px 9px;font-size:11px;font-weight:600;color:#475569;border-radius:6px}
+.sb.on{background:#fff;color:#4338ca}
+.cbox{width:100%;height:200px}
 canvas{width:100%;height:100%;display:block}
-.tabs{display:flex;background:#e2e8f0;padding:3px;border-radius:12px}
-.tab{flex:1;border:none;background:transparent;padding:8px 4px;font-size:12px;font-weight:600;color:#475569;border-radius:9px;cursor:pointer}
-.tab.on{background:#fff;color:#4338ca;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tabs{display:flex;background:#e2e8f0;padding:3px;border-radius:10px}
+.tab{flex:1;background:transparent;padding:7px 4px;font-size:12px;font-weight:600;color:#475569;border-radius:8px}
+.tab.on{background:#fff;color:#4338ca}
 .list{display:flex;flex-direction:column;gap:8px}
-.row-card{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.r-left{min-width:0;flex:1}
-.r-right{text-align:right;flex-shrink:0}
-.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#eef2ff;color:#4338ca;margin-right:4px}
-.tag-g{background:#ecfdf5;color:#059669}
-.tag-s{background:#f1f5f9;color:#475569}
-.r-title{font-size:13px;font-weight:700;color:#1e293b;margin-top:4px;line-height:1.35}
-.r-sub{font-size:11px;color:#64748b;margin-top:3px}
-.r-amt{font-size:14px;font-weight:700;color:#4338ca}
-.r-qty{font-size:11px;color:#475569;margin-top:2px}
-.r-free{font-size:10px;color:#d97706;font-weight:600;margin-top:1px}
-.msg{text-align:center;padding:24px 16px;font-size:13px;color:#64748b;background:#fff;border-radius:14px;border:1px solid #e2e8f0}
-.err{background:#fef2f2;color:#b91c1c;border-color:#fecaca;text-align:left;line-height:1.6}
+.rc{background:#fff;border-radius:12px;padding:11px 12px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rl{min-width:0;flex:1}
+.rr{text-align:right;flex-shrink:0}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:#eef2ff;color:#4338ca;margin-right:4px}
+.tg{background:#ecfdf5;color:#059669}.ts{background:#f1f5f9;color:#475569}
+.rt{font-size:13px;font-weight:700;margin-top:3px;line-height:1.3}
+.rs{font-size:11px;color:#64748b;margin-top:2px}
+.ra{font-size:14px;font-weight:700;color:#4338ca}
+.rq{font-size:11px;color:#475569;margin-top:2px}
+.rf{font-size:10px;color:#d97706;font-weight:600}
+.msg{text-align:center;padding:20px;font-size:13px;color:#64748b;background:#fff;border-radius:12px;border:1px solid #e2e8f0}
+.err{background:#fef2f2;color:#b91c1c;border-color:#fecaca;text-align:left;line-height:1.5}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap h-row">
-    <div>
-      <h1>All For Pet Dashboard</h1>
-      <div id="statusTxt" class="sub">กำลังเชื่อมต่อข้อมูล...</div>
-    </div>
-    <button class="btn-re" onclick="loadData()">↻ รีเฟรช</button>
-  </div>
-</header>
-<main class="wrap">
-  <section class="card">
-    <div class="f-grid">
-      <div><label>เดือน (Month)</label><select id="fMonth" onchange="filterAll()"><option value="ALL">ทุกเดือน</option></select></div>
-      <div><label>พนักงานขาย</label><select id="fSale" onchange="filterAll()"><option value="ALL">ทุกคน</option></select></div>
-    </div>
-    <div class="f-grid">
-      <div><label>กลุ่มสินค้า (Series)</label><select id="fSeries" onchange="filterAll()"><option value="ALL">ทุก Series</option></select></div>
-      <div><label>ค้นหาร้านค้า</label><input type="text" id="fStore" oninput="filterAll()" placeholder="พิมพ์ชื่อร้าน..."></div>
-    </div>
-  </section>
-  <section class="kpis">
-    <div class="kpi"><div class="kpi-t">ยอดขายรวม (บาท)</div><div id="kSales" class="kpi-v c-blue">0</div></div>
-    <div class="kpi"><div class="kpi-t">จำนวนขาย (กล่อง)</div><div id="kQty" class="kpi-v c-green">0</div></div>
-    <div class="kpi"><div class="kpi-t">ของแถม (กล่อง)</div><div id="kFree" class="kpi-v c-amber">0</div></div>
-  </section>
-  <section class="card">
-    <div class="ch-head">
-      <div class="ch-title">กราฟวิเคราะห์ยอดขาย (บาท)</div>
-      <div class="seg">
-        <button id="cSeries" class="seg-b on" onclick="setChart('series')">ตาม Series</button>
-        <button id="cMonth" class="seg-b" onclick="setChart('month')">รายเดือน</button>
-      </div>
-    </div>
-    <div class="ch-box"><canvas id="chartCanvas"></canvas></div>
-  </section>
-  <div class="tabs">
-    <button id="tStore" class="tab on" onclick="setTab('store')">สรุปตามร้านค้า</button>
-    <button id="tProd" class="tab" onclick="setTab('product')">สรุปตามสินค้า</button>
-    <button id="tBill" class="tab" onclick="setTab('detail')">รายการบิล</button>
-  </div>
-  <section id="listBox" class="list"><div class="msg">กำลังโหลดข้อมูล...</div></section>
+<header><div class="w hr"><div><h1>All For Pet Dashboard</h1><div id="st" class="sub">กำลังเชื่อมต่อ...</div></div><button class="btn-r" onclick="load()">↻ รีเฟรช</button></div></header>
+<main class="w">
+<section class="card">
+<div class="fg">
+<div><label>เดือน</label><select id="fm" onchange="run()"><option value="ALL">ทุกเดือน</option></select></div>
+<div><label>พนักงานขาย</label><select id="fs" onchange="run()"><option value="ALL">ทุกคน</option></select></div>
+</div>
+<div class="fg">
+<div><label>Series</label><select id="fr" onchange="run()"><option value="ALL">ทุก Series</option></select></div>
+<div><label>ค้นหาร้านค้า</label><input id="fk" oninput="run()" placeholder="พิมพ์ชื่อร้าน..."></div>
+</div>
+</section>
+<section class="kpis">
+<div class="kpi"><div class="kt">ยอดขายรวม (บาท)</div><div id="ks" class="kv cb">0</div></div>
+<div class="kpi"><div class="kt">จำนวนขาย (กล่อง)</div><div id="kq" class="kv cg">0</div></div>
+<div class="kpi"><div class="kt">ของแถม (กล่อง)</div><div id="kf" class="kv ca">0</div></div>
+</section>
+<section class="card">
+<div class="ch"><div class="ct">กราฟยอดขาย (บาท)</div><div class="seg"><button id="bs" class="sb on" onclick="setC('series')">ตาม Series</button><button id="bm" class="sb" onclick="setC('month')">รายเดือน</button></div></div>
+<div class="cbox"><canvas id="cv"></canvas></div>
+</section>
+<div class="tabs">
+<button id="t1" class="tab on" onclick="setT(1)">ตามร้านค้า</button>
+<button id="t2" class="tab" onclick="setT(2)">ตามสินค้า</button>
+<button id="t3" class="tab" onclick="setT(3)">รายการบิล</button>
+</div>
+<section id="lb" class="list"><div class="msg">กำลังโหลดข้อมูล...</div></section>
 </main>
 <script>
-const SHEET_ID = "1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
-const GID = "1280501315";
-const CSV_URL = "//docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&gid=" + GID;
+const SID="1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y",GID="1280501315";
+let rows=[],vrows=[],tab=1,ctype="series",timer=null;
+const $=id=>document.getElementById(id);
+const num=v=>(!v||v==="-")?0:(parseFloat(String(v).replace(/,/g,""))||0);
+const fmt=(n,d=0)=>n.toLocaleString("th-TH",{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 
-let allRows = [], viewRows = [], activeTab = "store", chartType = "series";
+window.google={visualization:{Query:{setResponse:function(res){
+  clearTimeout(timer);
+  try{
+    if(!res||res.status==="error")throw new Error("SHEET_ERROR");
+    const cols=res.table.cols.map(c=>c.label||c.id);
+    rows=res.table.rows.map(r=>{
+      const o={};
+      r.c.forEach((cell,i)=>{o[cols.at(i)]=cell?(cell.f||cell.v||""):"";});
+      return o;
+    }).filter(r=>r["ชื่อลูกค้า"]&&r["รายการสินค้า"]);
+    fill("fm","เดือน","ทุกเดือน");
+    fill("fs","พนักงานขาย","ทุกคน");
+    fill("fr","Series","ทุก Series");
+    run();
+    const d=new Date();
+    $("st").textContent="อัปเดต: "+d.toLocaleDateString("th-TH")+" "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){showErr("อ่านข้อมูลไม่ได้ กรุณาเปิดแชร์ Google Sheet เป็น 'ทุกคนที่มีลิงก์'");}
+}}}};
 
-function parseCSV(str) {
-  const rows = []; let row = [], val = "", q = false;
-  for (let i = 0; i < str.length; i++) {
-    const c = str[i], n = str[i + 1];
-    if (q) {
-      if (c === '"' && n === '"') { val += '"'; i++; }
-      else if (c === '"') q = false;
-      else val += c;
-    } else {
-      if (c === '"') q = true;
-      else if (c === ',') { row.push(val.trim()); val = ""; }
-      else if (c === '\r' && n === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ""; i++; }
-      else if (c === '\n' || c === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ""; }
-      else val += c;
-    }
-  }
-  if (val !== "" || row.length > 0) { row.push(val.trim()); rows.push(row); }
-  if (rows.length < 2) return [];
-  const head = rows[0];
-  return rows.slice(1).map(r => {
-    const obj = {};
-    head.forEach((h, k) => obj[h] = r[k] || "");
-    return obj;
-  });
+function showErr(msg){
+  $("st").textContent="เชื่อมต่อไม่สำเร็จ";
+  $("lb").innerHTML="";
+  const d=el("div","msg err",msg);
+  $("lb").appendChild(d);
 }
 
-const toNum = v => (!v || v === "-" || String(v).trim() === "") ? 0 : (parseFloat(String(v).replace(/,/g, "").trim()) || 0);
-const fmt = (n, d = 0) => n.toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
-const mk = (tag, cls, txt) => {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (txt !== undefined && txt !== null) e.textContent = txt;
-  return e;
-};
+function load(){
+  $("st").textContent="กำลังเชื่อมต่อ...";
+  const old=$("gscript");if(old)old.remove();
+  const s=document.createElement("script");
+  s.id="gscript";
+  s.src="https://docs.google.com/spreadsheets/d/"+SID+"/gviz/tq?gid="+GID+"&headers=1&t="+Date.now();
+  s.onerror=()=>showErr("เชื่อมต่อ Google Sheet ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์แชร์ไฟล์");
+  document.body.appendChild(s);
+  clearTimeout(timer);
+  timer=setTimeout(()=>showErr("หมดเวลาเชื่อมต่อ: กรุณาเปิดไฟล์ Google Sheet -> กดปุ่ม แชร์ -> เลือก 'ทุกคนที่มีลิงก์ (Anyone with the link)'"),8000);
+}
 
-function loadData() {
-  document.getElementById("statusTxt").textContent = "กำลังดึงข้อมูลจาก Google Sheet...";
-  fetch(CSV_URL)
-    .then(res => { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
-    .then(txt => {
-      if (txt.trim().startsWith("<!DOCTYPE") || txt.includes("ServiceLogin")) throw new Error("NOT_PUBLIC");
-      allRows = parseCSV(txt).filter(r => r["ชื่อลูกค้า"] && r["รายการสินค้า"]);
-      initDropdowns();
-      filterAll();
-      const d = new Date();
-      document.getElementById("statusTxt").textContent = "อัปเดตล่าสุด: " + d.toLocaleDateString("th-TH") + " " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
-    })
-    .catch(err => {
-      document.getElementById("statusTxt").textContent = "เชื่อมต่อไม่สำเร็จ";
-      const box = document.getElementById("listBox");
-      box.innerHTML = "";
-      const errDiv = mk("div", "msg err");
-      errDiv.appendChild(mk("strong", "", "ไม่สามารถดึงข้อมูลได้ (" + err.message + ")"));
-      errDiv.appendChild(mk("p", "", "กรุณาตรวจสอบว่าไฟล์ Google Sheet เปิดแชร์เป็น 'ทุกคนที่มีลิงก์ (Anyone with the link)' แล้ว"));
-      box.appendChild(errDiv);
+function fill(id,col,def){
+  const sel=$(id),cur=sel.value,items=[...new Set(rows.map(r=>r[col]).filter(Boolean))];
+  sel.innerHTML="";
+  const o0=el("option","",def);o0.value="ALL";sel.appendChild(o0);
+  items.forEach(v=>{const o=el("option","",v);o.value=v;sel.appendChild(o);});
+  if(items.includes(cur))sel.value=cur;
+}
+
+function run(){
+  const m=$("fm").value,sp=$("fs").value,sr=$("fr").value,k=$("fk").value.toLowerCase().trim();
+  vrows=rows.filter(r=>{
+    const nm=(r["ชื่อร้านค้า"]||r["ชื่อลูกค้า"]||"").toLowerCase();
+    return(m==="ALL"||r["เดือน"]===m)&&(sp==="ALL"||r["พนักงานขาย"]===sp)&&(sr==="ALL"||r["Series"]===sr)&&(!k||nm.includes(k));
+  });
+  let s=0,q=0,f=0;
+  vrows.forEach(r=>{s+=num(r["ยอดขาย"]);q+=num(r["จำนวน"]);f+=num(r["ของแถม"]);});
+  $("ks").textContent=fmt(s,2);$("kq").textContent=fmt(q);$("kf").textContent=fmt(f);
+  drawC();drawL();
+}
+
+function setC(t){ctype=t;$("bs").className=t==="series"?"sb on":"sb";$("bm").className=t==="month"?"sb on":"sb";drawC();}
+
+function drawC(){
+  const cv=$("cv"),dpr=window.devicePixelRatio||1,rc=cv.parentElement.getBoundingClientRect();
+  cv.width=rc.width*dpr;cv.height=rc.height*dpr;
+  const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+  const W=rc.width,H=rc.height;ctx.clearRect(0,0,W,H);
+  if(!vrows.length){ctx.fillStyle="#94a3b8";ctx.font="12px sans-serif";ctx.textAlign="center";ctx.fillText("ไม่มีข้อมูล",W/2,H/2);return;}
+  const pal=["#4f46e5","#10b981","#f59e0b","#ec4899","#06b6d4","#8b5cf6"];
+  if(ctype==="series"){
+    const mp={};vrows.forEach(r=>{const k=r["Series"]||"อื่นๆ";mp[k]=(mp[k]||0)+num(r["ยอดขาย"]);});
+    const arr=Object.keys(mp).map(k=>({k,v:mp[k]})).sort((a,b)=>b.v-a.v);
+    const tot=arr.reduce((a,b)=>a+b.v,0);if(tot<=0)return;
+    const cx=W*.28,cy=H*.5,rad=Math.min(cx-10,cy-10);let ang=-Math.PI/2;
+    arr.forEach((it,i)=>{const sl=(it.v/tot)*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,rad,ang,ang+sl);ctx.closePath();ctx.fillStyle=pal[i%pal.length];ctx.fill();ang+=sl;});
+    ctx.beginPath();ctx.arc(cx,cy,rad*.56,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+    const lx=W*.56;let ly=Math.max(16,(H-arr.length*32)/2);
+    arr.forEach((it,i)=>{
+      const pct=((it.v/tot)*100).toFixed(1);
+      ctx.fillStyle=pal[i%pal.length];ctx.fillRect(lx,ly,10,10);
+      ctx.fillStyle="#1e293b";ctx.font="bold 11px sans-serif";ctx.textAlign="left";ctx.fillText(it.k+" ("+pct+"%)",lx+15,ly+9);
+      ctx.fillStyle="#64748b";ctx.font="10px sans-serif";ctx.fillText(fmt(it.v)+" ฿",lx+15,ly+21);
+      ly+=32;
     });
-}
-
-function initDropdowns() {
-  const uniq = col => [...new Set(allRows.map(r => r[col]).filter(Boolean))];
-  fillOpt("fMonth", uniq("เดือน"), "ทุกเดือน");
-  fillOpt("fSale", uniq("พนักงานขาย"), "ทุกคน");
-  fillOpt("fSeries", uniq("Series"), "ทุก Series");
-}
-
-function fillOpt(id, items, defText) {
-  const sel = document.getElementById(id), cur = sel.value;
-  sel.innerHTML = "";
-  const o0 = mk("option", "", defText); o0.value = "ALL"; sel.appendChild(o0);
-  items.forEach(it => { const o = mk("option", "", it); o.value = it; sel.appendChild(o); });
-  if (items.includes(cur)) sel.value = cur;
-}
-
-function filterAll() {
-  const m = document.getElementById("fMonth").value;
-  const sp = document.getElementById("fSale").value;
-  const sr = document.getElementById("fSeries").value;
-  const st = document.getElementById("fStore").value.toLowerCase().trim();
-
-  viewRows = allRows.filter(r => {
-    const name = (r["ชื่อร้านค้า"] || r["ชื่อลูกค้า"] || "").toLowerCase();
-    return (m === "ALL" || r["เดือน"] === m) && (sp === "ALL" || r["พนักงานขาย"] === sp) && (sr === "ALL" || r["Series"] === sr) && (!st || name.includes(st));
-  });
-
-  let sSales = 0, sQty = 0, sFree = 0;
-  viewRows.forEach(r => {
-    sSales += toNum(r["ยอดขาย"]);
-    sQty += toNum(r["จำนวน"]);
-    sFree += toNum(r["ของแถม"]);
-  });
-  document.getElementById("kSales").textContent = fmt(sSales, 2);
-  document.getElementById("kQty").textContent = fmt(sQty, 0);
-  document.getElementById("kFree").textContent = fmt(sFree, 0);
-  drawChart();
+  }else{
+    const ord=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const mp={};vrows.forEach(r=>{const m=r["เดือน"]||"อื่นๆ";mp[m]=(mp[m]||0)+num(r["ยอดขาย"]);});
+    const lbl=Object.keys(mp).sort((a,b)=>(ord.indexOf(a)===-1?99:ord.indexOf(a))-(ord.indexOf(b)===-1?99:ord.indexOf(b)));
+    const val=lbl.map(l=>mp[l]),mx=Math.max(...val,1);
+    const pL=42,pR=12,pT=20,pB=26,cW=W-pL-pR,cH=H-pT-pB;
+    ctx.strokeStyle="#e2e8f0";
+    for(let g=0;g<=3;g++){
