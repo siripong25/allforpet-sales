@@ -1,175 +1,199 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>All For Pet - Sales 2026 Dashboard</title>
-    <script src="https://tailwindcss.com"></script>
-    <script src="https://cloudflare.com"></script>
-    <script src="https://jsdelivr.net"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        body { font-family: 'Prompt', sans-serif; background-color: #f8fafc; color: #1e293b; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>All For Pet - Sales 2026 Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { background-color: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, #3730a3, #2563eb); color: #fff; padding: 16px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .container { max-width: 480px; margin: 0 auto; }
+  .header-row { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 18px; font-weight: 700; }
+  .subtitle { font-size: 12px; color: #dbeafe; margin-top: 2px; }
+  .btn-refresh { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-refresh:active { transform: scale(0.96); }
+  main { padding: 14px 12px 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+  .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filter-grid + .filter-grid { margin-top: 8px; }
+  label { display: block; font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+  select, input { width: 100%; font-size: 12px; padding: 8px 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; outline: none; }
+  select:focus, input:focus { border-color: #4f46e5; background: #fff; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi-card { background: #fff; border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .kpi-label { font-size: 11px; color: #64748b; font-weight: 500; }
+  .kpi-val { font-size: 15px; font-weight: 700; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .text-indigo { color: #4338ca; }
+  .text-emerald { color: #059669; }
+  .text-amber { color: #d97706; }
+  .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .chart-title { font-size: 13px; font-weight: 700; color: #334155; }
+  .seg-group { display: flex; background: #e2e8f0; padding: 2px; border-radius: 8px; }
+  .seg-btn { border: none; background: transparent; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #475569; border-radius: 6px; cursor: pointer; }
+  .seg-btn.active { background: #fff; color: #4338ca; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+  .chart-wrap { width: 100%; height: 210px; position: relative; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .tabs { display: flex; background: #e2e8f0; padding: 3px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 8px 4px; font-size: 12px; font-weight: 600; color: #475569; border-radius: 9px; cursor: pointer; }
+  .tab-btn.active { background: #fff; color: #4338ca; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .list-area { display: flex; flex-direction: column; gap: 8px; }
+  .item-card { background: #fff; border-radius: 14px; padding: 12px 14px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .item-left { min-width: 0; flex: 1; }
+  .item-right { text-align: right; flex-shrink: 0; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #eef2ff; color: #4338ca; margin-right: 4px; }
+  .badge-green { background: #ecfdf5; color: #059669; }
+  .badge-gray { background: #f1f5f9; color: #475569; }
+  .item-title { font-size: 13px; font-weight: 700; color: #1e293b; margin-top: 3px; line-height: 1.35; }
+  .item-sub { font-size: 11px; color: #64748b; margin-top: 3px; }
+  .item-amount { font-size: 14px; font-weight: 700; color: #4338ca; }
+  .item-qty { font-size: 11px; color: #475569; margin-top: 2px; }
+  .msg-box { text-align: center; padding: 30px 16px; font-size: 13px; color: #64748b; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; }
+  .err-box { background: #fef2f2; color: #b91c1c; border-color: #fecaca; text-align: left; line-height: 1.5; }
+</style>
 </head>
-<body class="pb-12">
+<body>
 
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white p-4 sticky top-0 z-20 shadow-md">
-        <div class="max-w-md mx-auto flex justify-between items-center">
-            <div>
-                <h1 class="text-lg font-bold tracking-tight">All For Pet Dashboard</h1>
-                <p id="lastUpdated" class="text-xs text-blue-100">กำลังเชื่อมต่อ Google Sheet...</p>
-            </div>
-            <button onclick="fetchSheetData()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1">
-                <span>↻ รีเฟรช</span>
-            </button>
-        </div>
-    </header>
+<header>
+  <div class="container header-row">
+    <div>
+      <h1>All For Pet Dashboard</h1>
+      <div id="lastUpdated" class="subtitle">กำลังเชื่อมต่อ Google Sheet...</div>
+    </div>
+    <button class="btn-refresh" onclick="fetchSheetData()">↻ รีเฟรช</button>
+  </div>
+</header>
 
-    <main class="max-w-md mx-auto px-3 pt-4 space-y-4">
+<main class="container">
+  <section class="card">
+    <div class="filter-grid">
+      <div>
+        <label>เดือน (Month)</label>
+        <select id="filterMonth" onchange="applyFilters()"><option value="ALL">ทุกเดือน</option></select>
+      </div>
+      <div>
+        <label>พนักงานขาย</label>
+        <select id="filterSalesperson" onchange="applyFilters()"><option value="ALL">ทุกคน</option></select>
+      </div>
+    </div>
+    <div class="filter-grid">
+      <div>
+        <label>กลุ่มสินค้า (Series)</label>
+        <select id="filterSeries" onchange="applyFilters()"><option value="ALL">ทุก Series</option></select>
+      </div>
+      <div>
+        <label>ค้นหาร้านค้า</label>
+        <input type="text" id="filterStore" oninput="applyFilters()" placeholder="พิมพ์ชื่อร้าน...">
+      </div>
+    </div>
+  </section>
 
-        <!-- ตัวกรองข้อมูล (Filters) -->
-        <section class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 space-y-2.5">
-            <div class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="text-[11px] font-medium text-slate-500 block mb-1">เดือน (Month)</label>
-                    <select id="filterMonth" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-indigo-500">
-                        <option value="ALL">ทุกเดือน</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-[11px] font-medium text-slate-500 block mb-1">พนักงานขาย</label>
-                    <select id="filterSalesperson" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-indigo-500">
-                        <option value="ALL">ทุกคน</option>
-                    </select>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="text-[11px] font-medium text-slate-500 block mb-1">กลุ่มสินค้า (Series)</label>
-                    <select id="filterSeries" onchange="applyFilters()" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-indigo-500">
-                        <option value="ALL">ทุก Series</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-[11px] font-medium text-slate-500 block mb-1">ค้นหาร้านค้า</label>
-                    <input type="text" id="filterStore" oninput="applyFilters()" placeholder="พิมพ์ชื่อร้าน..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-indigo-500">
-                </div>
-            </div>
-        </section>
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">ยอดขายรวม (บาท)</div>
+      <div id="kpiSales" class="kpi-val text-indigo">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">จำนวนขาย (กล่อง)</div>
+      <div id="kpiQty" class="kpi-val text-emerald">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ของแถม (กล่อง)</div>
+      <div id="kpiFree" class="kpi-val text-amber">0</div>
+    </div>
+  </section>
 
-        <!-- การ์ดสรุปยอดขายแนวนอน (Horizontal KPI Cards) -->
-        <section class="grid grid-cols-3 gap-2">
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-                <span class="text-[11px] text-slate-500 font-medium">ยอดขายรวม (บาท)</span>
-                <span id="kpiSales" class="text-sm sm:text-base font-bold text-indigo-700 mt-1 truncate">0</span>
-            </div>
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-                <span class="text-[11px] text-slate-500 font-medium">จำนวนขาย (กล่อง)</span>
-                <span id="kpiQty" class="text-sm sm:text-base font-bold text-emerald-600 mt-1 truncate">0</span>
-            </div>
-            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
-                <span class="text-[11px] text-slate-500 font-medium">ของแถม (กล่อง)</span>
-                <span id="kpiFree" class="text-sm sm:text-base font-bold text-amber-600 mt-1 truncate">0</span>
-            </div>
-        </section>
+  <section class="card">
+    <div class="chart-header">
+      <div class="chart-title">กราฟวิเคราะห์ยอดขาย (บาท)</div>
+      <div class="seg-group">
+        <button id="btnChartSeries" class="seg-btn active" onclick="switchChart('series')">ตาม Series</button>
+        <button id="btnChartMonth" class="seg-btn" onclick="switchChart('month')">รายเดือน</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="salesChart"></canvas>
+    </div>
+  </section>
 
-        <!-- ส่วนแสดงกราฟ (Charts Section) -->
-        <section class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-            <div class="flex justify-between items-center">
-                <h2 class="text-xs font-bold text-slate-700">กราฟวิเคราะห์ยอดขาย (บาท)</h2>
-                <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-medium">
-                    <button id="btnChartSeries" onclick="switchChart('series')" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm font-semibold transition">ตาม Series</button>
-                    <button id="btnChartMonth" onclick="switchChart('month')" class="px-2.5 py-1 rounded-md text-slate-600 transition">รายเดือน</button>
-                </div>
-            </div>
-            <div class="relative h-52 w-full flex items-center justify-center">
-                <canvas id="salesChart"></canvas>
-            </div>
-        </section>
+  <div class="tabs">
+    <button id="tabStore" class="tab-btn active" onclick="switchTab('store')">สรุปตามร้านค้า</button>
+    <button id="tabProduct" class="tab-btn" onclick="switchTab('product')">สรุปตามสินค้า</button>
+    <button id="tabDetail" class="tab-btn" onclick="switchTab('detail')">รายการบิล</button>
+  </div>
 
-        <!-- แถบสลับมุมมองรายการ (Tabs) -->
-        <div class="flex bg-slate-200/70 p-1 rounded-xl text-xs font-medium">
-            <button id="tabStore" onclick="switchTab('store')" class="flex-1 py-2 rounded-lg bg-white text-indigo-700 shadow-sm font-semibold transition">สรุปตามร้านค้า</button>
-            <button id="tabProduct" onclick="switchTab('product')" class="flex-1 py-2 rounded-lg text-slate-600 transition">สรุปตามสินค้า</button>
-            <button id="tabDetail" onclick="switchTab('detail')" class="flex-1 py-2 rounded-lg text-slate-600 transition">รายการบิล</button>
-        </div>
+  <section id="contentArea" class="list-area">
+    <div class="msg-box">กำลังโหลดข้อมูลจาก Google Sheet...</div>
+  </section>
+</main>
 
-        <!-- พื้นที่แสดงผลข้อมูล -->
-        <section id="contentArea" class="space-y-2.5">
-            <div class="text-center py-10 text-slate-400 text-sm">กำลังโหลดข้อมูล...</div>
-        </section>
+<script>
+  // ประกอบลิงก์ดึงข้อมูล CSV จาก Google Sheet ของคุณโดยตรง
+  const SHEET_ID = "1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
+  const GID = "1280501315";
+  const CSV_URL = "https://google.com" + SHEET_ID + "/gviz/tq?tqx=out:csv&gid=" + GID;
 
-    </main>
+  let rawData = [];
+  let filteredData = [];
+  let currentTab = 'store';
+  let currentChartMode = 'series';
 
-    <script>
-        const SHEET_CSV_URL = "https://google.com";
+  // ตัวอ่านไฟล์ CSV แบบเขียนเอง (ไม่ต้องพึ่งไลบรารีภายนอก)
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], val = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { val += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { val += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { row.push(val.trim()); val = ''; }
+        else if (ch === '\r' && next === '\n') { row.push(val.trim()); rows.push(row); row = []; val = ''; i++; }
+        else if (ch === '\n' || ch === '\r') { row.push(val.trim()); rows.push(row); row = []; val = ''; }
+        else { val += ch; }
+      }
+    }
+    if (val !== '' || row.length > 0) { row.push(val.trim()); rows.push(row); }
+    if (rows.length < 2) return [];
+    const headers = rows[0];
+    return rows.slice(1).map(r => {
+      const obj = {};
+      headers.forEach((h, idx) => { obj[h] = r[idx] || ''; });
+      return obj;
+    });
+  }
 
-        let rawData = [];
-        let filteredData = [];
-        let currentTab = 'store';
-        let currentChartMode = 'series';
-        let chartInstance = null;
+  function parseNumber(val) {
+    if (!val || val === '-' || val.toString().trim() === '') return 0;
+    const num = parseFloat(val.toString().replace(/,/g, '').trim());
+    return isNaN(num) ? 0 : num;
+  }
 
-        function parseNumber(val) {
-            if (!val || val === '-' || val.toString().trim() === '') return 0;
-            const cleaned = val.toString().replace(/,/g, '').trim();
-            const num = parseFloat(cleaned);
-            return isNaN(num) ? 0 : num;
-        }
+  function formatNum(num, decimals = 0) {
+    return num.toLocaleString('th-TH', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
 
-        function formatNum(num, decimals = 0) {
-            return num.toLocaleString('th-TH', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-        }
-
-        function fetchSheetData() {
-            document.getElementById('lastUpdated').innerText = "กำลังอัปเดตข้อมูล...";
-            Papa.parse(SHEET_CSV_URL, {
-                download: true,
-                header: true,
-                skipEmptyLines: true,
-                complete: function(results) {
-                    rawData = results.data.filter(row => row['ชื่อลูกค้า'] && row['รายการสินค้า']);
-                    populateFilters();
-                    applyFilters();
-                    const now = new Date();
-                    document.getElementById('lastUpdated').innerText = `อัปเดตล่าสุด: ${now.toLocaleDateString('th-TH')} ${now.toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'})}`;
-                },
-                error: function() {
-                    document.getElementById('lastUpdated').innerText = "เชื่อมต่อล้มเหลว (กรุณาเปิดแชร์สาธารณะ)";
-                    document.getElementById('contentArea').innerHTML = `
-                        <div class="bg-red-50 text-red-700 p-4 rounded-2xl text-xs space-y-2 border border-red-200">
-                            <p class="font-bold">ไม่สามารถดึงข้อมูลจาก Google Sheet ได้</p>
-                            <p>กรุณาตรวจสอบว่าได้ตั้งค่าแชร์ไฟล์ Google Sheet เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้วหรือยัง</p>
-                        </div>`;
-                }
-            });
-        }
-
-        function populateFilters() {
-            const months = [...new Set(rawData.map(r => r['เดือน']).filter(Boolean))];
-            const salespersons = [...new Set(rawData.map(r => r['พนักงานขาย']).filter(Boolean))];
-            const seriesList = [...new Set(rawData.map(r => r['Series']).filter(Boolean))];
-
-            fillSelect('filterMonth', months, 'ทุกเดือน');
-            fillSelect('filterSalesperson', salespersons, 'ทุกคน');
-            fillSelect('filterSeries', seriesList, 'ทุก Series');
-        }
-
-        function fillSelect(id, items, defaultLabel) {
-            const select = document.getElementById(id);
-            const currentVal = select.value;
-            select.innerHTML = `<option value="ALL">${defaultLabel}</option>`;
-            items.forEach(item => {
-                select.innerHTML += `<option value="${item}">${item}</option>`;
-            });
-            if (items.includes(currentVal)) select.value = currentVal;
-        }
-
-        function applyFilters() {
-            const m = document.getElementById('filterMonth').value;
-            const sp = document.getElementById('filterSalesperson').value;
-            const sr = document.getElementById('filterSeries').value;
-            const st = document.getElementById('filterStore').value.toLowerCase().trim();
-
+  async function fetchSheetData() {
+    document.getElementById('lastUpdated').innerText = "กำลังอัปเดตข้อมูล...";
+    try {
+      const res = await fetch(CSV_URL);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const csvText = await res.text();
+      if (csvText.trim().startsWith("<!DOCTYPE") || csvText.includes("ServiceLogin")) {
+        throw new Error("AUTH_REQUIRED");
+      }
+      const parsed = parseCSV(csvText);
+      rawData = parsed.filter(r => r['ชื่อลูกค้า'] && r['รายการสินค้า']);
+      populateFilters();
+      applyFilters();
+      const now = new Date();
+      document.getElementById('lastUpdated').innerText = "อัปเดตล่าสุด: " + now.toLocaleDateString('th-TH') + " " + now.toLocaleTimeString('th-TH', {hour: '2-digit', minute:'2-digit'});
+    } catch (err) {
+      document.getElementById('lastUpdated').innerText = "เชื่อมต่อไม่สำเร็จ";
+      document.getElementById('contentArea').innerHTML =
+        '<div class="msg-box err-box">' +
+        '<b>ไม่สามารถดึงข้อมูลจาก Google Sheet ได้</b><br>' +
