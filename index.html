@@ -98,14 +98,13 @@
   </div>
 
   <section id="listBox" class="list">
-    <div class="msg">กำลังโหลดข้อมูลชุดใหม่...</div>
+    <div class="msg">กำลังโหลดข้อมูล...</div>
   </section>
 </main>
 
 <script>
-(function() {
   var p1 = "https:/";
-  var p2 = "docs.google.com";
+  var p2 = "https://google.com";
   var p3 = "spreadsheets/d/1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
   var csvUrl = p1 + "/" + p2 + "/" + p3 + "/gviz/tq?tqx=out:csv&gid=1280501315";
 
@@ -159,7 +158,7 @@
     return e;
   }
 
-  window.loadData = function() {
+  function loadData() {
     document.getElementById("statusTxt").textContent = "กำลังดึงข้อมูลจาก Google Sheet...";
     fetch(csvUrl)
       .then(function(res) {
@@ -173,7 +172,7 @@
         var parsed = parseCSV(txt);
         allRows = parsed.filter(function(r) { return r["ชื่อลูกค้า"] && r["รายการสินค้า"]; });
         initDropdowns();
-        window.filterAll();
+        filterAll();
         var d = new Date();
         document.getElementById("statusTxt").textContent =
           "อัปเดตล่าสุด: " + d.toLocaleDateString("th-TH") + " " +
@@ -188,7 +187,7 @@
         errDiv.appendChild(mk("p", "", "กรุณาตรวจสอบว่าไฟล์ Google Sheet เปิดแชร์เป็น 'ทุกคนที่มีลิงก์ (Anyone with the link)' แล้ว"));
         box.appendChild(errDiv);
       });
-  };
+  }
 
   function initDropdowns() {
     fillOpt("fMonth", uniqueVals("เดือน"), "ทุกเดือน");
@@ -202,6 +201,3 @@
       var v = allRows[i][col];
       if (v && !s[v]) { s[v] = true; arr.push(v); }
     }
-    return arr;
-  }
-
