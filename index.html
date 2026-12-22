@@ -220,30 +220,10 @@
         '<div class="empty-state"><b>' + msg + '</b><br>ตรวจสอบว่าใน Google Sheet กดปุ่ม <b>แชร์ (Share)</b> และตั้งค่าเป็น <b>"ทุกคนที่มีลิงก์" (Anyone with the link)</b> แล้วหรือยังครับ</div>';
     }
 
-    async function initDashboard() {
+    function initDashboard() {
       setStatus('', 'กำลังดึงข้อมูลล่าสุด...');
       const url = 'https://google.com' + SHEET_ID + '/gviz/tq?tqx=out:json&gid=' + GID + '&t=' + Date.now();
 
-      try {
-        const res = await fetch(url);
-        const text = await res.text();
-        const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);/);
-        if (!match) {
-          showError('ไม่สามารถอ่านข้อมูลได้ (อาจติดสิทธิ์การแชร์ไฟล์)');
-          return;
-        }
-        const json = JSON.parse(match[1]);
-        if (json.status === 'error') {
-          showError('Google Sheet แจ้งข้อผิดพลาดในการเข้าถึงข้อมูล');
-          return;
-        }
-        processTable(json.table);
-      } catch (e) {
-        loadViaScript(url);
-      }
-    }
-
-    function loadViaScript(url) {
       window.google = {
         visualization: {
           Query: {
@@ -253,3 +233,26 @@
                 return;
               }
               processTable(json.table);
+            }
+          }
+        }
+      };
+
+      const old = document.getElementById('gvizScript');
+      if (old) old.remove();
+      const s = document.createElement('script');
+      s.id = 'gvizScript';
+      s.src = url;
+      s.onerror = function() { showError('เชื่อมต่อ Google Sheet ล้มเหลว'); };
+      document.body.appendChild(s);
+    }
+
+    function cleanNum(val) {
+      if (val === null || val === undefined || val === '-' || val === '') return 0;
+      if (typeof val === 'number') return val;
+      const n = parseFloat(String(val).replace(/,/g, '').trim());
+      return isNaN(n) ? 0 : n;
+    }
+
+    function processTable(table) {
+      const rows = table.rows || [];
