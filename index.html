@@ -33,8 +33,8 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
     }
     .header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
-    .status { font-size: 0.78rem; opacity: 0.9; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; display: inline-block; }
+    .status { font-size: 0.78rem; opacity: 0.95; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; display: inline-block; flex-shrink: 0; }
     .dot.ok { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
     .dot.err { background: #f87171; }
 
@@ -47,7 +47,7 @@
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      backdrop-filter: blur(4px);
+      white-space: nowrap;
       transition: 0.2s;
     }
     .btn-refresh:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.3); }
@@ -79,7 +79,7 @@
     }
     .filter-group select:focus, .filter-group input:focus { border-color: var(--primary-light); background: #fff; }
 
-    /* KPI Row (แนวนอน 3 ช่อง) */
+    /* KPI Row */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-card {
       background: var(--card);
@@ -129,9 +129,8 @@
     .item-right { text-align: right; white-space: nowrap; }
     .item-price { font-size: 0.92rem; font-weight: 600; color: var(--primary); }
     .item-qty { font-size: 0.74rem; color: var(--green); margin-top: 2px; }
-    .item-free { color: var(--orange); font-size: 0.72rem; }
 
-    .empty-state { text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 0.85rem; }
+    .empty-state { text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -226,14 +225,20 @@
     let currentTab = 'store';
     let chartInstance = null;
 
-    // ฟังก์ชันรับข้อมูลจาก Google Sheet (JSONP แก้ปัญหาเปิดผ่านมือถือแล้วไม่โหลด)
-    window.google = { visualization: { Query: { setResponse: function(res) {
-      if (!res || res.status === 'error') {
-        setStatus('err', 'ดึงข้อมูลไม่สำเร็จ (ตรวจสอบสิทธิ์แชร์ไฟล์)');
-        return;
+    // รับข้อมูล JSONP จาก Google Sheets
+    window.google = {
+      visualization: {
+        Query: {
+          setResponse: function(res) {
+            if (!res || res.status === 'error') {
+              showPermissionError();
+              return;
+            }
+            parseSheetData(res.table);
+          }
+        }
       }
-      parseSheetData(res.table);
-    }}}};
+    };
 
     function setStatus(type, text) {
       const dot = document.getElementById('statusDot');
@@ -241,12 +246,15 @@
       document.getElementById('statusText').innerText = text;
     }
 
+    function showPermissionError() {
+      setStatus('err', 'ดึงข้อมูลไม่สำเร็จ (ติดสิทธิ์การแชร์)');
+      document.getElementById('listContainer').innerHTML = `
+        <div class="empty-state">
+          <b>ไม่สามารถดึงข้อมูลจาก Google Sheet ได้</b><br>
+          กรุณาเปิดไฟล์ Google Sheet > กดปุ่ม <b>แชร์ (Share)</b> มุมขวาบน > เปลี่ยนการเข้าถึงทั่วไปเป็น <b>"ทุกคนที่มีลิงก์" (Anyone with the link)</b> แล้วกดปุ่มรีเฟรชครับ
+        </div>
+      `;
+    }
+
     function loadSheetData() {
       setStatus('', 'กำลังอัปเดตข้อมูล...');
-      const oldScript = document.getElementById('gvizScript');
-      if (oldScript) oldScript.remove();
-
-      const script = document.createElement('script');
-      script.id = 'gvizScript';
-      script.src = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json&gid=${GID}&t=${Date.now()}`;
-      script.onerror = () => setStatus('err', 'เชื่อมต่อล้มเหลว กรุณาเช็กอินเทอร์เน็ต');
