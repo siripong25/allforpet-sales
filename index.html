@@ -103,10 +103,9 @@
 </main>
 
 <script>
-  var p1 = "https:/";
-  var p2 = "https://google.com";
-  var p3 = "spreadsheets/d/1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
-  var csvUrl = p1 + "/" + p2 + "/" + p3 + "/gviz/tq?tqx=out:csv&gid=1280501315";
+  var sheetId = "1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y";
+  var gid = "1280501315";
+  var csvUrl = "//docs.google.com/spreadsheets/d/" + sheetId + "/gviz/tq?tqx=out:csv&gid=" + gid;
 
   var allRows = [];
   var viewRows = [];
@@ -201,3 +200,6 @@
       var v = allRows[i][col];
       if (v && !s[v]) { s[v] = true; arr.push(v); }
     }
+    return arr;
+  }
+
