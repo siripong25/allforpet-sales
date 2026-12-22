@@ -80,7 +80,7 @@
             <div class="flex justify-between items-center">
                 <h2 class="text-xs font-bold text-slate-700">กราฟวิเคราะห์ยอดขาย (บาท)</h2>
                 <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-medium">
-                    <button id="btnChartSeries" onclick="switchChart('series')" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition">ตาม Series</button>
+                    <button id="btnChartSeries" onclick="switchChart('series')" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm font-semibold transition">ตาม Series</button>
                     <button id="btnChartMonth" onclick="switchChart('month')" class="px-2.5 py-1 rounded-md text-slate-600 transition">รายเดือน</button>
                 </div>
             </div>
@@ -173,4 +173,3 @@
             const sr = document.getElementById('filterSeries').value;
             const st = document.getElementById('filterStore').value.toLowerCase().trim();
 
-            filteredData = rawData.filter(row => {
