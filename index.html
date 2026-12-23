@@ -3,205 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sales Dashboard 2026</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <title>Sales Performance 2026</title>
   <style>
-    body { font-family: 'Prompt', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { background-color: #f8fafc; color: #0f172a; padding-bottom: 40px; }
+    .container { max-width: 520px; margin: 0 auto; padding: 18px 16px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+    .header h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+    .header p { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .badge-live { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 99px; display: flex; align-items: center; gap: 6px; }
+    .dot-live { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; }
+    .btn-refresh { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .btn-refresh:active { transform: rotate(180deg); transition: 0.2s; }
+
+    /* 4 KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .kpi-card { padding: 16px; border-radius: 18px; }
+    .kpi-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
+    .bg-blue { background: #e0f2fe; } .bg-blue .kpi-title { color: #0369a1; } .bg-blue .kpi-val { color: #0284c7; }
+    .bg-purple { background: #f3e8ff; } .bg-purple .kpi-title { color: #7e22ce; } .bg-purple .kpi-val { color: #9333ea; }
+    .bg-green { background: #dcfce7; } .bg-green .kpi-title { color: #15803d; } .bg-green .kpi-val { color: #16a34a; }
+    .bg-orange { background: #ffedd5; } .bg-orange .kpi-title { color: #c2410c; } .bg-orange .kpi-val { color: #ea580c; }
+
+    /* White Main Card */
+    .main-card { background: #ffffff; border-radius: 24px; padding: 18px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
+
+    /* Controls: Tabs & Store Filter */
+    .controls-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .tabs { display: flex; background: #f1f5f9; padding: 4px; border-radius: 99px; }
+    .tab-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: #7c3aed; color: #ffffff; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3); }
+    .store-select { flex: 1; min-width: 150px; padding: 8px 12px; border-radius: 99px; border: 1px solid #e2e8f0; background: #fff; font-size: 12px; font-weight: 600; color: #1e293b; outline: none; }
+
+    /* Custom Bar Chart */
+    .chart-wrap { display: flex; align-items: flex-end; justify-content: space-between; height: 180px; padding: 24px 4px 8px 4px; border-bottom: 1px solid #f1f5f9; margin-bottom: 18px; gap: 6px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 24px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-top-label { font-size: 9.5px; font-weight: 700; color: #475569; margin-bottom: 5px; white-space: nowrap; }
+    .bar-fill { width: 100%; max-width: 22px; background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 6px 6px 2px 2px; transition: height 0.4s ease; min-height: 4px; }
+    .bar-bottom-label { font-size: 10px; font-weight: 600; color: #64748b; margin-top: 6px; }
+
+    /* List Table */
+    .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .list-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+    .btn-back-store { background: #f3e8ff; color: #7e22ce; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .table-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #64748b; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
+    .table-head .col-right { display: flex; gap: 16px; text-align: right; }
+    .table-head span { width: 68px; }
+
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    .list-row.clickable { cursor: pointer; }
+    .list-row.clickable:hover { background: #faf5ff; border-radius: 10px; }
+    .row-info { flex: 1; min-width: 0; }
+    .row-main { font-size: 13px; font-weight: 700; color: #1e293b; line-height: 1.35; }
+    .tag-purple { color: #7c3aed; font-weight: 800; margin-right: 4px; }
+    .tag-series { display: inline-block; background: #ede9fe; color: #6d28d9; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 4px; }
+    .row-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .row-nums { display: flex; gap: 16px; text-align: right; flex-shrink: 0; }
+    .num-avg { width: 68px; font-size: 12px; color: #475569; font-weight: 500; }
+    .num-tot { width: 68px; font-size: 12.5px; color: #0f172a; font-weight: 800; }
+
+    .error-msg { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 14px; font-size: 12px; margin-bottom: 14px; border: 1px solid #fecaca; display: none; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 pb-12">
+<body>
 
-  <!-- แถบด้านบน (Header) -->
-  <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-4 shadow-md sticky top-0 z-20 flex justify-between items-center">
+<div class="container">
+  <!-- Header -->
+  <div class="header">
     <div>
-      <h1 class="text-lg font-bold tracking-tight">📊 Sales Dashboard 2026</h1>
-      <p id="statusText" class="text-xs text-indigo-100">กำลังเชื่อมต่อข้อมูล...</p>
+      <h1>Sales Performance</h1>
+      <p id="updateTime">กำลังโหลดข้อมูล...</p>
     </div>
-    <button onclick="fetchGoogleSheet()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-medium py-2 px-3 rounded-xl backdrop-blur-sm active:scale-95 transition">
-      🔄 รีเฟรช
-    </button>
+    <div class="header-actions">
+      <div class="badge-live"><span class="dot-live"></span><span id="liveMonthCount">Live</span></div>
+      <button class="btn-refresh" onclick="loadSheet()" title="รีเฟรชข้อมูล">↻</button>
+    </div>
   </div>
 
-  <div class="max-w-md mx-auto p-4 space-y-4">
-
-    <!-- แจ้งเตือนกรณีโหลดข้อมูลไม่ได้ -->
-    <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs space-y-2 shadow-sm">
-      <p class="font-bold text-sm">⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ</p>
-      <p>กรุณาตรวจสอบว่าใน Google Sheets ได้กดปุ่ม <b>แชร์ (Share)</b> และเลือกเป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว</p>
-      <div class="pt-2 border-t border-red-200">
-        <p class="font-medium mb-1">หรือเลือกไฟล์ Excel (.xlsx) จากเครื่องเพื่อดูผลทันที:</p>
-        <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-red-100 file:text-red-700 font-medium"/>
-      </div>
-    </div>
-
-    <!-- กล่องตัวกรองข้อมูล (Filters) -->
-    <div id="filterSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
-      <div class="flex justify-between items-center">
-        <span class="text-xs font-bold text-slate-700">🔍 ตัวกรองข้อมูล</span>
-        <button onclick="resetFilters()" class="text-xs text-indigo-600 hover:underline font-medium">ล้างค่าทั้งหมด</button>
-      </div>
-      
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[11px] font-medium text-slate-500 mb-1">เดือน (Month)</label>
-          <select id="filterMonth" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
-            <option value="ALL">ทุกเดือน</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-500 mb-1">พนักงานขาย</label>
-          <select id="filterSales" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
-            <option value="ALL">ทุกคน</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-500 mb-1">Series สินค้า</label>
-          <select id="filterSeries" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
-            <option value="ALL">ทุก Series</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[11px] font-medium text-slate-500 mb-1">ร้านค้า</label>
-          <select id="filterStore" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
-            <option value="ALL">ทุกร้านค้า</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- การ์ดสรุปยอด (KPIs) -->
-    <div id="kpiSection" class="hidden grid grid-cols-2 gap-3">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-        <p class="text-xs text-slate-500">ยอดขายสุทธิ (บาท)</p>
-        <p id="kpiSales" class="text-xl font-bold text-indigo-600 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-        <p class="text-xs text-slate-500">ร้านค้าที่มียอดขาย</p>
-        <p id="kpiStores" class="text-xl font-bold text-emerald-600 mt-1">0</p>
-      </div>
-    </div>
-
-    <!-- กราฟยอดขายรายเดือน -->
-    <div id="monthChartSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-      <h2 class="text-sm font-bold text-slate-700 mb-3">📈 ยอดขายรายเดือน</h2>
-      <canvas id="monthChart" height="190"></canvas>
-    </div>
-
-    <!-- กราฟสัดส่วนตาม Series -->
-    <div id="seriesChartSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-      <h2 class="text-sm font-bold text-slate-700 mb-3">🍩 สัดส่วนตาม Series</h2>
-      <div class="max-w-[240px] mx-auto">
-        <canvas id="seriesChart"></canvas>
-      </div>
-    </div>
-
-    <!-- ตารางอันดับ -->
-    <div id="tableSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
-      <div class="flex justify-between items-center mb-3">
-        <h2 class="text-sm font-bold text-slate-700">🏆 จัดอันดับยอดขาย</h2>
-        <select id="groupBySelect" class="rounded-xl border-slate-200 bg-indigo-50 px-2.5 py-1.5 text-xs border font-semibold text-indigo-700 outline-none">
-          <option value="store">แยกตามร้านค้า</option>
-          <option value="product">แยกตามสินค้า</option>
-          <option value="sales">แยกตามพนักงานขาย</option>
-          <option value="city">แยกตามจังหวัด</option>
-        </select>
-      </div>
-      <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-slate-100">
-        <table class="min-w-full text-xs text-left">
-          <thead class="bg-slate-50 text-slate-600 font-semibold border-b sticky top-0">
-            <tr>
-              <th class="py-2.5 px-3">รายการ</th>
-              <th class="py-2.5 px-3 text-right">ยอดขาย (บาท)</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </div>
-
+  <div id="errorBox" class="error-msg">
+    ⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ กรุณาตรวจสอบว่าเปิดแชร์ไฟล์เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว
   </div>
 
-  <script>
-    const SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
-    const GID = '1075053497';
-    const CSV_URL = `https://google.com{SHEET_ID}/export?format=csv&gid=${GID}`;
-    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  <!-- 4 KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card bg-blue">
+      <div class="kpi-title">ยอดขายรวมสุทธิ</div>
+      <div class="kpi-val" id="kpiTotal">฿0</div>
+    </div>
+    <div class="kpi-card bg-purple">
+      <div class="kpi-title" id="kpiCard2Title">ร้านค้าคู่ค้า</div>
+      <div class="kpi-val" id="kpiCard2Val">0 ร้านค้า</div>
+    </div>
+    <div class="kpi-card bg-green">
+      <div class="kpi-title" id="kpiCard3Title">รายการสินค้า</div>
+      <div class="kpi-val" id="kpiCard3Val">0 รายการ</div>
+    </div>
+    <div class="kpi-card bg-orange">
+      <div class="kpi-title">เฉลี่ยต่อเดือน</div>
+      <div class="kpi-val" id="kpiAvg">฿0</div>
+    </div>
+  </div>
 
-    let cleanData = [];
-    let activeMonths = [];
-    let monthChartInstance = null;
-    let seriesChartInstance = null;
+  <!-- Main Card -->
+  <div class="main-card">
+    <div class="controls-row">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabMonthly" onclick="setMode('monthly')">รายเดือน</button>
+        <button class="tab-btn" id="tabProduct" onclick="setMode('product')">รายสินค้า</button>
+        <button class="tab-btn" id="tabStore" onclick="setMode('store')">รายร้านค้า</button>
+      </div>
+      <select id="storeFilter" class="store-select" onchange="onStoreSelect()">
+        <option value="ALL">ทุกร้านค้า (All)</option>
+      </select>
+    </div>
 
-    window.addEventListener('DOMContentLoaded', fetchGoogleSheet);
+    <!-- Chart -->
+    <div class="chart-wrap" id="barChart"></div>
 
-    async function fetchGoogleSheet() {
-      const statusText = document.getElementById('statusText');
-      const errorBox = document.getElementById('errorBox');
-      statusText.innerText = 'กำลังโหลดข้อมูลล่าสุด...';
-      errorBox.classList.add('hidden');
+    <!-- Table Section -->
+    <div class="list-header">
+      <div class="list-title" id="listTitle">รายละเอียดแยกตามร้านค้า</div>
+      <button id="btnClearStore" class="btn-back-store" style="display:none;" onclick="clearStoreFilter()">✕ ดูทุกร้านค้า</button>
+    </div>
+    <div class="table-head">
+      <div id="colNameHeader">ร้าน / บริษัท</div>
+      <div class="col-right">
+        <span>เฉลี่ย/<br>เดือน</span>
+        <span>ยอดขาย<br>รวม</span>
+      </div>
+    </div>
+    <div id="listBody"></div>
+  </div>
+</div>
 
-      try {
-        const response = await fetch(CSV_URL);
-        if (!response.ok) throw new Error('Network error');
-        const csvText = await response.text();
-        if (csvText.includes('<!DOCTYPE html>')) throw new Error('Access denied');
+<script>
+  const SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
+  const GID = '1075053497';
+  const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS_TH = { Jan:'ม.ค.', Feb:'ก.พ.', Mar:'มี.ค.', Apr:'เม.ย.', May:'พ.ค.', Jun:'มิ.ย.', Jul:'ก.ค.', Aug:'ส.ค.', Sep:'ก.ย.', Oct:'ต.ค.', Nov:'พ.ย.', Dec:'ธ.ค.' };
 
-        const workbook = XLSX.read(csvText, { type: 'string' });
-        const sheet = workbook.Sheets[workbook.SheetNames[0]];
-        parsePivotData(sheet);
+  let allRows = [];
+  let activeMonths = [];
+  let viewMode = 'monthly'; // 'monthly' | 'product' | 'store'
 
-        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-        statusText.innerText = `อัปเดตล่าสุด: ${now} น.`;
-      } catch (err) {
-        statusText.innerText = 'เชื่อมต่อไม่สำเร็จ';
-        errorBox.classList.remove('hidden');
+  window.addEventListener('DOMContentLoaded', loadSheet);
+
+  // ตัวแปลง CSV รองรับเครื่องหมายคำพูดและลูกน้ำในตัวเลข
+  function parseCSV(text) {
+    const result = [];
+    let row = [], cur = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (ch === '"') {
+        if (inQuotes && next === '"') { cur += '"'; i++; }
+        else { inQuotes = !inQuotes; }
+      } else if (ch === ',' && !inQuotes) {
+        row.push(cur); cur = '';
+      } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
+        if (ch === '\r') i++;
+        row.push(cur); result.push(row); row = []; cur = '';
+      } else {
+        cur += ch;
       }
     }
+    if (cur !== '' || row.length > 0) { row.push(cur); result.push(row); }
+    return result;
+  }
 
-    document.getElementById('excelFile').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const data = new Uint8Array(evt.target.result);
-        const workbook = XLSX.read(data, { type: 'array' });
-        const sheetName = workbook.SheetNames.find(n => n.toLowerCase().includes('privot') || n.toLowerCase().includes('pivot')) || workbook.SheetNames[0];
-        parsePivotData(workbook.Sheets[sheetName]);
-        document.getElementById('statusText').innerText = 'แสดงผลจากไฟล์ Excel';
-        document.getElementById('errorBox').classList.add('hidden');
-      };
-      reader.readAsArrayBuffer(file);
-    });
+  async function loadSheet() {
+    document.getElementById('updateTime').innerText = 'กำลังดึงข้อมูลล่าสุด...';
+    document.getElementById('errorBox').style.display = 'none';
+    const url = 'https://google.com' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + GID;
 
-    function parsePivotData(sheet) {
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-      let headerIdx = rows.findIndex(r => r.some(c => String(c).trim() === 'ชื่อร้านค้า'));
-      if (headerIdx === -1) headerIdx = 3;
-
-      const headers = rows[headerIdx].map(h => String(h).trim());
-      const colMap = {
-        store: headers.indexOf('ชื่อร้านค้า'),
-        customer: headers.indexOf('ชื่อลูกค้า'),
-        city: headers.indexOf('City'),
-        sales: headers.indexOf('พนักงานขาย'),
-        type: headers.indexOf('Type'),
-        series: headers.indexOf('Series'),
-        code: headers.indexOf('Code'),
-        product: headers.indexOf('รายการสินค้า')
-      };
-
-      activeMonths = MONTHS.filter(m => headers.includes(m));
-      const monthColIdx = {};
-      activeMonths.forEach(m => monthColIdx[m] = headers.indexOf(m));
-
-      let curStore = '', curCustomer = '', curCity = '', curSales = '', curType = '', curSeries = '';
-      cleanData = [];
-
-      for (let i = headerIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        const rawStore = String(r[colMap.store] || '').trim();
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Fetch failed');
+      const csv = await res.text();
