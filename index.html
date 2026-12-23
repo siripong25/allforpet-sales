@@ -141,31 +141,27 @@
 </div>
 
 <script>
-  const SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
-  const GID = '1075053497';
-  const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const MONTHS_TH = { Jan:'ม.ค.', Feb:'ก.พ.', Mar:'มี.ค.', Apr:'เม.ย.', May:'พ.ค.', Jun:'มิ.ย.', Jul:'ก.ค.', Aug:'ส.ค.', Sep:'ก.ย.', Oct:'ต.ค.', Nov:'พ.ย.', Dec:'ธ.ค.' };
+  var SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
+  var GID = '1075053497';
+  var MONTHS_EN = new Array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+  var MONTHS_TH = { Jan:'ม.ค.', Feb:'ก.พ.', Mar:'มี.ค.', Apr:'เม.ย.', May:'พ.ค.', Jun:'มิ.ย.', Jul:'ก.ค.', Aug:'ส.ค.', Sep:'ก.ย.', Oct:'ต.ค.', Nov:'พ.ย.', Dec:'ธ.ค.' };
 
-  let allRows = [];
-  let activeMonths = [];
-  let viewMode = 'monthly';
+  var allRows = new Array();
+  var activeMonths = new Array();
+  var viewMode = 'monthly';
 
   window.addEventListener('DOMContentLoaded', loadSheet);
 
-  // ใช้ระบบ JSONP ของ Google Visualization API เพื่อเลี่ยงปัญหา CORS และดึงข้อมูลได้ชัวร์
   function loadSheet() {
     document.getElementById('updateTime').innerText = 'กำลังดึงข้อมูลล่าสุด...';
     document.getElementById('errorBox').style.display = 'none';
 
-    const oldScript = document.getElementById('gvizScript');
+    var oldScript = document.getElementById('gvizScript');
     if (oldScript) oldScript.remove();
 
-    const host = ['https://', 'docs.google.com'].join('');
-    const path = '/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + GID + '&tqx=out:json;responseHandler:handleSheetData';
-
-    const script = document.createElement('script');
+    var script = document.createElement('script');
     script.id = 'gvizScript';
-    script.src = host + path;
+    script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + GID + '&tqx=out:json;responseHandler:handleSheetData';
     script.onerror = function() {
       document.getElementById('updateTime').innerText = 'เชื่อมต่อไม่สำเร็จ';
       document.getElementById('errorBox').style.display = 'block';
@@ -179,6 +175,9 @@
         throw new Error('Sheet access error');
       }
 
-      const cols = response.table.cols || [];
-      const rows = response.table.rows || [];
+      var cols = response.table.cols || new Array();
+      var rows = response.table.rows || new Array();
 
+      var grid = new Array();
+      var colLabels = new Array();
+      for (var c = 0; c < cols.length; c++) {
