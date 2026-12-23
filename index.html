@@ -66,7 +66,7 @@
     .num-avg { width: 68px; font-size: 12px; color: #475569; font-weight: 500; }
     .num-tot { width: 68px; font-size: 12.5px; color: #0f172a; font-weight: 800; }
 
-    .error-msg { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 14px; font-size: 12px; margin-bottom: 14px; border: 1px solid #fecaca; display: none; }
+    .error-msg { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 14px; font-size: 12px; margin-bottom: 14px; border: 1px solid #fecaca; display: none; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -85,7 +85,7 @@
   </div>
 
   <div id="errorBox" class="error-msg">
-    ⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ กรุณาตรวจสอบว่าเปิดแชร์ไฟล์เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว
+    ⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ กรุณาตรวจสอบว่าในไฟล์ Google Sheets ได้กดปุ่ม <b>แชร์ (Share)</b> และเลือกเป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว
   </div>
 
   <!-- 4 KPI Cards -->
@@ -148,38 +148,37 @@
 
   let allRows = [];
   let activeMonths = [];
-  let viewMode = 'monthly'; // 'monthly' | 'product' | 'store'
+  let viewMode = 'monthly';
 
   window.addEventListener('DOMContentLoaded', loadSheet);
 
-  // ตัวแปลง CSV รองรับเครื่องหมายคำพูดและลูกน้ำในตัวเลข
-  function parseCSV(text) {
-    const result = [];
-    let row = [], cur = '', inQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i], next = text[i + 1];
-      if (ch === '"') {
-        if (inQuotes && next === '"') { cur += '"'; i++; }
-        else { inQuotes = !inQuotes; }
-      } else if (ch === ',' && !inQuotes) {
-        row.push(cur); cur = '';
-      } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
-        if (ch === '\r') i++;
-        row.push(cur); result.push(row); row = []; cur = '';
-      } else {
-        cur += ch;
-      }
-    }
-    if (cur !== '' || row.length > 0) { row.push(cur); result.push(row); }
-    return result;
-  }
-
-  async function loadSheet() {
+  // ใช้ระบบ JSONP ของ Google Visualization API เพื่อเลี่ยงปัญหา CORS และดึงข้อมูลได้ชัวร์
+  function loadSheet() {
     document.getElementById('updateTime').innerText = 'กำลังดึงข้อมูลล่าสุด...';
     document.getElementById('errorBox').style.display = 'none';
-    const url = 'https://google.com' + SHEET_ID + '/gviz/tq?tqx=out:csv&gid=' + GID;
 
+    const oldScript = document.getElementById('gvizScript');
+    if (oldScript) oldScript.remove();
+
+    const host = ['https://', 'docs.google.com'].join('');
+    const path = '/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + GID + '&tqx=out:json;responseHandler:handleSheetData';
+
+    const script = document.createElement('script');
+    script.id = 'gvizScript';
+    script.src = host + path;
+    script.onerror = function() {
+      document.getElementById('updateTime').innerText = 'เชื่อมต่อไม่สำเร็จ';
+      document.getElementById('errorBox').style.display = 'block';
+    };
+    document.body.appendChild(script);
+  }
+
+  window.handleSheetData = function(response) {
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('Fetch failed');
-      const csv = await res.text();
+      if (!response || response.status === 'error') {
+        throw new Error('Sheet access error');
+      }
+
+      const cols = response.table.cols || [];
+      const rows = response.table.rows || [];
+
