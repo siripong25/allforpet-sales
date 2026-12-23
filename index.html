@@ -3,179 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobile Pivot Dashboard</title>
-  <!-- เรียกใช้ Tailwind CSS สำหรับจัดหน้าจอมือถือ -->
+  <title>Sales Dashboard 2026</title>
   <script src="https://tailwindcss.com"></script>
-  <!-- เรียกใช้ SheetJS สำหรับอ่านไฟล์ Excel -->
-  <script src="https://sheetjs.com"></script>
-  <!-- เรียกใช้ Chart.js สำหรับวาดกราฟ -->
+  <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-10">
+<body class="bg-slate-100 text-slate-800 font-sans pb-12">
 
-  <!-- ส่วนหัว (Header) -->
-  <div class="bg-blue-600 text-white p-4 shadow-md sticky top-0 z-10">
-    <h1 class="text-lg font-bold">📊 สรุปข้อมูล Pivot Dashboard</h1>
-    <p class="text-xs text-blue-100">อัปโหลดไฟล์ Excel (.xlsx, .xls) เพื่อดูผลบนมือถือ</p>
+  <!-- Header -->
+  <div class="bg-indigo-600 text-white p-4 shadow-md sticky top-0 z-20 flex justify-between items-center">
+    <div>
+      <h1 class="text-lg font-bold">📊 Sales Dashboard 2026</h1>
+      <p id="statusText" class="text-xs text-indigo-100">กำลังเชื่อมต่อ Google Sheets...</p>
+    </div>
+    <button onclick="fetchGoogleSheet()" class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold py-2 px-3 rounded-lg shadow-sm active:scale-95 transition">
+      🔄 รีเฟรช
+    </button>
   </div>
 
   <div class="max-w-md mx-auto p-4 space-y-4">
-    
-    <!-- ปุ่มอัปโหลดไฟล์ -->
-    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <label class="block text-sm font-medium text-slate-700 mb-2">เลือกไฟล์ Pivot Excel ของคุณ</label>
-      <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" 
-        class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"/>
+
+    <!-- แจ้งเตือนกรณีโหลดข้อมูลไม่ได้ -->
+    <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-xs space-y-2">
+      <p class="font-bold">⚠️ ไม่สามารถดึงข้อมูลอัตโนมัติได้</p>
+      <p>กรุณาตรวจสอบว่าได้เปิดแชร์ Google Sheets เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว หรืออัปโหลดไฟล์ Excel (.xlsx) ด้านล่างแทน</p>
+      <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" class="block w-full text-xs text-slate-500 pt-2"/>
     </div>
 
-    <!-- กล่องตัวเลือกคอลัมน์ (แสดงเมื่ออัปโหลดไฟล์แล้ว) -->
-    <div id="controls" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-      <div>
-        <label class="block text-xs font-semibold text-slate-500 uppercase">เลือกหมวดหมู่ (แกน X / แถว Pivot)</label>
-        <select id="labelCol" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-sm border"></select>
+    <!-- ตัวกรองข้อมูล (Filters) -->
+    <div id="filterSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="text-xs font-bold text-slate-600 uppercase">🔍 ตัวกรองข้อมูล</span>
+        <button onclick="resetFilters()" class="text-xs text-indigo-600 font-semibold">ล้างตัวกรอง</button>
       </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-500 uppercase">เลือกตัวเลขที่ต้องการวัดผล (แกน Y / ค่า)</label>
-        <select id="valueCol" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-sm border"></select>
+      
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500">เดือน (Month)</label>
+          <select id="filterMonth" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+            <option value="ALL">ทุกเดือน (Jan - Nov)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500">พนักงานขาย</label>
+          <select id="filterSales" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+            <option value="ALL">ทุกคน</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500">Series สินค้า</label>
+          <select id="filterSeries" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+            <option value="ALL">ทุก Series</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-500">ร้านค้า</label>
+          <select id="filterStore" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+            <option value="ALL">ทุกร้านค้า</option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <!-- การ์ดแสดงผลรวม (KPI) -->
+    <!-- การ์ดสรุปยอด (KPIs) -->
     <div id="kpiSection" class="hidden grid grid-cols-2 gap-3">
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs text-slate-500">ยอดรวมทั้งหมด</p>
-        <p id="totalValue" class="text-xl font-bold text-blue-600 mt-1">0</p>
+        <p class="text-xs text-slate-500">ยอดขายรวม (บาท)</p>
+        <p id="kpiSales" class="text-xl font-bold text-indigo-600 mt-1">0</p>
       </div>
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs text-slate-500">จำนวนรายการ</p>
-        <p id="totalCount" class="text-xl font-bold text-emerald-600 mt-1">0</p>
+        <p class="text-xs text-slate-500">จำนวนร้านค้าที่มียอด</p>
+        <p id="kpiStores" class="text-xl font-bold text-emerald-600 mt-1">0</p>
       </div>
     </div>
 
-    <!-- พื้นที่แสดงกราฟ -->
-    <div id="chartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <h2 class="text-sm font-bold text-slate-700 mb-3">กราฟเปรียบเทียบข้อมูล</h2>
-      <canvas id="myChart" height="220"></canvas>
+    <!-- กราฟยอดขายรายเดือน -->
+    <div id="monthChartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-sm font-bold text-slate-700 mb-3">📈 แนวโน้มยอดขายรายเดือน</h2>
+      <canvas id="monthChart" height="190"></canvas>
     </div>
 
-    <!-- ตารางสรุปข้อมูลแบบเลื่อนดูได้ -->
-    <div id="tableSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
-      <h2 class="text-sm font-bold text-slate-700 mb-2">รายละเอียดข้อมูล</h2>
-      <table class="min-w-full text-xs text-left">
-        <thead id="tableHead" class="bg-slate-50 text-slate-600 font-semibold border-b"></thead>
-        <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
-      </table>
+    <!-- กราฟสัดส่วนตาม Series -->
+    <div id="seriesChartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-sm font-bold text-slate-700 mb-3">🍩 สัดส่วนยอดขายตาม Series</h2>
+      <div class="max-w-[240px] mx-auto">
+        <canvas id="seriesChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ตารางอันดับร้านค้า / สินค้า -->
+    <div id="tableSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-sm font-bold text-slate-700">🏆 สรุปยอดขายแยกตาม</h2>
+        <select id="groupBySelect" class="rounded-lg border-slate-300 bg-slate-50 px-2 py-1 text-xs border font-semibold text-indigo-600">
+          <option value="store">ร้านค้า (Top Stores)</option>
+          <option value="product">รายการสินค้า (Top Products)</option>
+          <option value="sales">พนักงานขาย</option>
+          <option value="city">จังหวัด (City)</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto max-h-80 overflow-y-auto">
+        <table class="min-w-full text-xs text-left">
+          <thead class="bg-slate-50 text-slate-600 font-semibold border-b sticky top-0">
+            <tr>
+              <th class="py-2 px-2">รายการ</th>
+              <th class="py-2 px-2 text-right">ยอดขาย</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
     </div>
 
   </div>
 
   <script>
-    let rawData = [];
-    let chartInstance = null;
+    const SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
+    const GID = '1075053497';
+    const CSV_URL = `https://google.com{SHEET_ID}/export?format=csv&gid=${GID}`;
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    let cleanData = [];
+    let activeMonths = [];
+    let monthChartInstance = null;
+    let seriesChartInstance = null;
+
+    window.addEventListener('DOMContentLoaded', fetchGoogleSheet);
+
+    async function fetchGoogleSheet() {
+      const statusText = document.getElementById('statusText');
+      const errorBox = document.getElementById('errorBox');
+      statusText.innerText = 'กำลังโหลดข้อมูลล่าสุด...';
+      errorBox.classList.add('hidden');
+
+      try {
+        const response = await fetch(CSV_URL);
+        if (!response.ok) throw new Error('Network error');
+        const csvText = await response.text();
+        if (csvText.includes('<!DOCTYPE html>')) throw new Error('Access denied');
+
+        const workbook = XLSX.read(csvText, { type: 'string' });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        parsePivotData(sheet);
+
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        statusText.innerText = `อัปเดตล่าสุด: ${now} น.`;
+      } catch (err) {
+        statusText.innerText = 'เชื่อมต่อไม่สำเร็จ';
+        errorBox.classList.remove('hidden');
+      }
+    }
 
     document.getElementById('excelFile').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(evt) {
         const data = new Uint8Array(evt.target.result);
         const workbook = XLSX.read(data, { type: 'array' });
-        
-        // อ่านข้อมูลจากชีตแรกสุด
-        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-        // แปลงเป็น JSON โดยข้ามแถวว่าง
-        rawData = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-
-        // กรองแถว Grand Total ออกเพื่อไม่ให้กราฟเพี้ยน
-        rawData = rawData.filter(row => {
-          const firstVal = String(Object.values(row)[0]).toLowerCase();
-          return !firstVal.includes('grand total') && !firstVal.includes('รวมทั้งหมด') && firstVal.trim() !== '';
-        });
-
-        if (rawData.length > 0) {
-          setupSelectors(Object.keys(rawData[0]));
-        } else {
-          alert("ไม่พบข้อมูลตารางในชีตแรก กรุณาตรวจสอบไฟล์ Excel");
-        }
+        const sheetName = workbook.SheetNames.find(n => n.toLowerCase().includes('privot') || n.toLowerCase().includes('pivot')) || workbook.SheetNames[0];
+        parsePivotData(workbook.Sheets[sheetName]);
+        document.getElementById('statusText').innerText = 'แสดงผลจากไฟล์ Excel';
+        document.getElementById('errorBox').classList.add('hidden');
       };
       reader.readAsArrayBuffer(file);
     });
 
-    function setupSelectors(headers) {
-      const labelSelect = document.getElementById('labelCol');
-      const valueSelect = document.getElementById('valueCol');
-      labelSelect.innerHTML = '';
-      valueSelect.innerHTML = '';
+    function parsePivotData(sheet) {
+      // อ่านข้อมูลแบบ Array of Arrays เพื่อหาแถวหัวตารางอัตโนมัติ
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      let headerIdx = rows.findIndex(r => r.some(c => String(c).trim() === 'ชื่อร้านค้า'));
+      if (headerIdx === -1) headerIdx = 3; // แถวที่ 4 (index 3)
 
-      headers.forEach((h, index) => {
-        labelSelect.add(new Option(h, h));
-        valueSelect.add(new Option(h, h));
-        if (index === 1) valueSelect.selectedIndex = 1; // เลือกคอลัมน์ที่ 2 เป็นค่าเริ่มต้น
-      });
+      const headers = rows[headerIdx].map(h => String(h).trim());
+      const colMap = {
+        store: headers.indexOf('ชื่อร้านค้า'),
+        customer: headers.indexOf('ชื่อลูกค้า'),
+        city: headers.indexOf('City'),
+        sales: headers.indexOf('พนักงานขาย'),
+        type: headers.indexOf('Type'),
+        series: headers.indexOf('Series'),
+        code: headers.indexOf('Code'),
+        product: headers.indexOf('รายการสินค้า')
+      };
 
-      document.getElementById('controls').classList.remove('hidden');
-      document.getElementById('kpiSection').classList.remove('hidden');
-      document.getElementById('chartSection').classList.remove('hidden');
-      document.getElementById('tableSection').classList.remove('hidden');
+      activeMonths = MONTHS.filter(m => headers.includes(m));
+      const monthColIdx = {};
+      activeMonths.forEach(m => monthColIdx[m] = headers.indexOf(m));
 
-      labelSelect.onchange = updateDashboard;
-      valueSelect.onchange = updateDashboard;
-      updateDashboard();
-    }
+      // ตัวแปรสำหรับเติมค่าลงมาในเซลล์ว่างของ Pivot Table (Forward Fill)
+      let curStore = '', curCustomer = '', curCity = '', curSales = '', curType = '', curSeries = '';
+      cleanData = [];
 
-    function updateDashboard() {
-      const labelKey = document.getElementById('labelCol').value;
-      const valueKey = document.getElementById('valueCol').value;
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const rawStore = String(r[colMap.store] || '').trim();
+        const rawProduct = String(r[colMap.product] || '').trim();
 
-      // จัดกลุ่มและรวมยอดข้อมูล
-      const grouped = {};
-      let grandSum = 0;
-
-      rawData.forEach(row => {
-        const label = row[labelKey] || 'ไม่ระบุ';
-        const num = parseFloat(String(row[valueKey]).replace(/,/g, '')) || 0;
-        grouped[label] = (grouped[label] || 0) + num;
-        grandSum += num;
-      });
-
-      const labels = Object.keys(grouped);
-      const values = Object.values(grouped);
-
-      // อัปเดตตัวเลข KPI
-      document.getElementById('totalValue').innerText = grandSum.toLocaleString('th-TH', { maximumFractionDigits: 2 });
-      document.getElementById('totalCount').innerText = labels.length.toLocaleString('th-TH');
-
-      // วาดกราฟแท่ง
-      const ctx = document.getElementById('myChart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: valueKey,
-            data: values,
-            backgroundColor: '#3b82f6',
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true } }
+        // ข้ามแถวสรุป Total ของแต่ละร้านค้า และ Grand Total ด้านล่างสุด
+        if (rawStore.toLowerCase().includes('total') || rawStore.includes('รวมทั้งหมด')) {
+          continue;
         }
-      });
 
-      // สร้างตารางแสดงผล
-      document.getElementById('tableHead').innerHTML = `<tr><th class="py-2 px-2">${labelKey}</th><th class="py-2 px-2 text-right">${valueKey}</th></tr>`;
-      document.getElementById('tableBody').innerHTML = labels.map((lbl, i) => `
-        <tr>
-          <td class="py-2 px-2 font-medium">${lbl}</td>
-          <td class="py-2 px-2 text-right">${values[i].toLocaleString('th-TH', { maximumFractionDigits: 2 })}</td>
-        </tr>
-      `).join('');
-    }
-  </script>
-</body>
-</html>
+        if (rawStore !== '') {
+          curStore = rawStore;
+          curCustomer = String(r[colMap.customer] || '').trim();
+          curCity = String(r[colMap.city] || '').trim();
+          curSales = String(r[colMap.sales] || '').trim();
+        }
+        if (String(r[colMap.type] || '').trim() !== '') curType = String(r[colMap.type]).trim();
+        if (String(r[colMap.series] || '').trim() !== '') curSeries = String(r[colMap.series]).trim();
+
