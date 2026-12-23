@@ -5,55 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sales Performance 2026</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    body { background-color: #f8fafc; color: #0f172a; padding-bottom: 40px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; padding-bottom: 40px; }
     .container { max-width: 520px; margin: 0 auto; padding: 18px 16px; }
-
-    /* Header */
     .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-    .header h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+    .header h1 { font-size: 22px; font-weight: 800; color: #0f172a; }
     .header p { font-size: 12px; color: #64748b; margin-top: 3px; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .badge-live { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 99px; display: flex; align-items: center; gap: 6px; }
     .dot-live { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; }
-    .btn-refresh { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .btn-refresh:active { transform: rotate(180deg); transition: 0.2s; }
-
-    /* 4 KPI Cards */
+    .btn-refresh { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 14px; cursor: pointer; }
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     .kpi-card { padding: 16px; border-radius: 18px; }
     .kpi-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
+    .kpi-val { font-size: 21px; font-weight: 800; }
     .bg-blue { background: #e0f2fe; } .bg-blue .kpi-title { color: #0369a1; } .bg-blue .kpi-val { color: #0284c7; }
     .bg-purple { background: #f3e8ff; } .bg-purple .kpi-title { color: #7e22ce; } .bg-purple .kpi-val { color: #9333ea; }
     .bg-green { background: #dcfce7; } .bg-green .kpi-title { color: #15803d; } .bg-green .kpi-val { color: #16a34a; }
     .bg-orange { background: #ffedd5; } .bg-orange .kpi-title { color: #c2410c; } .bg-orange .kpi-val { color: #ea580c; }
-
-    /* White Main Card */
-    .main-card { background: #ffffff; border-radius: 24px; padding: 18px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); border: 1px solid #f1f5f9; }
-
-    /* Controls: Tabs & Store Filter */
+    .main-card { background: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 4px 20px rgba(15,23,42,0.04); border: 1px solid #f1f5f9; }
     .controls-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
     .tabs { display: flex; background: #f1f5f9; padding: 4px; border-radius: 99px; }
-    .tab-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer; transition: 0.2s; }
-    .tab-btn.active { background: #7c3aed; color: #ffffff; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3); }
-    .store-select { flex: 1; min-width: 150px; padding: 8px 12px; border-radius: 99px; border: 1px solid #e2e8f0; background: #fff; font-size: 12px; font-weight: 600; color: #1e293b; outline: none; }
-
-    /* Custom Bar Chart */
+    .tab-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer; }
+    .tab-btn.active { background: #7c3aed; color: #fff; }
+    .store-select { flex: 1; min-width: 150px; padding: 8px 12px; border-radius: 99px; border: 1px solid #e2e8f0; background: #fff; font-size: 12px; font-weight: 600; color: #1e293b; }
     .chart-wrap { display: flex; align-items: flex-end; justify-content: space-between; height: 180px; padding: 24px 4px 8px 4px; border-bottom: 1px solid #f1f5f9; margin-bottom: 18px; gap: 6px; overflow-x: auto; }
     .bar-col { flex: 1; min-width: 24px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
     .bar-top-label { font-size: 9.5px; font-weight: 700; color: #475569; margin-bottom: 5px; white-space: nowrap; }
-    .bar-fill { width: 100%; max-width: 22px; background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 6px 6px 2px 2px; transition: height 0.4s ease; min-height: 4px; }
+    .bar-fill { width: 100%; max-width: 22px; background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 6px 6px 2px 2px; min-height: 4px; }
     .bar-bottom-label { font-size: 10px; font-weight: 600; color: #64748b; margin-top: 6px; }
-
-    /* List Table */
     .list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .list-title { font-size: 14px; font-weight: 800; color: #0f172a; }
     .btn-back-store { background: #f3e8ff; color: #7e22ce; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .table-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #64748b; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
     .table-head .col-right { display: flex; gap: 16px; text-align: right; }
     .table-head span { width: 68px; }
-
     .list-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; gap: 8px; }
     .list-row.clickable { cursor: pointer; }
     .list-row.clickable:hover { background: #faf5ff; border-radius: 10px; }
@@ -65,30 +51,27 @@
     .row-nums { display: flex; gap: 16px; text-align: right; flex-shrink: 0; }
     .num-avg { width: 68px; font-size: 12px; color: #475569; font-weight: 500; }
     .num-tot { width: 68px; font-size: 12.5px; color: #0f172a; font-weight: 800; }
-
-    .error-msg { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 14px; font-size: 12px; margin-bottom: 14px; border: 1px solid #fecaca; display: none; line-height: 1.5; }
+    .error-msg { background: #fef2f2; color: #b91c1c; padding: 14px; border-radius: 14px; font-size: 12px; margin-bottom: 14px; border: 1px solid #fecaca; display: none; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Header -->
   <div class="header">
     <div>
       <h1>Sales Performance</h1>
-      <p id="updateTime">กำลังโหลดข้อมูล...</p>
+      <p id="updateTime">กำลังเตรียมข้อมูล...</p>
     </div>
     <div class="header-actions">
       <div class="badge-live"><span class="dot-live"></span><span id="liveMonthCount">Live</span></div>
-      <button class="btn-refresh" onclick="loadSheet()" title="รีเฟรชข้อมูล">↻</button>
+      <button class="btn-refresh" id="btnRefresh">↻</button>
     </div>
   </div>
 
   <div id="errorBox" class="error-msg">
-    ⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ กรุณาตรวจสอบว่าในไฟล์ Google Sheets ได้กดปุ่ม <b>แชร์ (Share)</b> และเลือกเป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว
+    ⚠️ ดึงข้อมูลไม่สำเร็จ กรุณาตรวจสอบว่าใน Google Sheets ได้เปิดแชร์เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว
   </div>
 
-  <!-- 4 KPI Cards -->
   <div class="kpi-grid">
     <div class="kpi-card bg-blue">
       <div class="kpi-title">ยอดขายรวมสุทธิ</div>
@@ -108,26 +91,23 @@
     </div>
   </div>
 
-  <!-- Main Card -->
   <div class="main-card">
     <div class="controls-row">
       <div class="tabs">
-        <button class="tab-btn active" id="tabMonthly" onclick="setMode('monthly')">รายเดือน</button>
-        <button class="tab-btn" id="tabProduct" onclick="setMode('product')">รายสินค้า</button>
-        <button class="tab-btn" id="tabStore" onclick="setMode('store')">รายร้านค้า</button>
+        <button class="tab-btn active" id="tabMonthly">รายเดือน</button>
+        <button class="tab-btn" id="tabProduct">รายสินค้า</button>
+        <button class="tab-btn" id="tabStore">รายร้านค้า</button>
       </div>
-      <select id="storeFilter" class="store-select" onchange="onStoreSelect()">
+      <select id="storeFilter" class="store-select">
         <option value="ALL">ทุกร้านค้า (All)</option>
       </select>
     </div>
 
-    <!-- Chart -->
     <div class="chart-wrap" id="barChart"></div>
 
-    <!-- Table Section -->
     <div class="list-header">
       <div class="list-title" id="listTitle">รายละเอียดแยกตามร้านค้า</div>
-      <button id="btnClearStore" class="btn-back-store" style="display:none;" onclick="clearStoreFilter()">✕ ดูทุกร้านค้า</button>
+      <button id="btnClearStore" class="btn-back-store" style="display:none;">✕ ดูทุกร้านค้า</button>
     </div>
     <div class="table-head">
       <div id="colNameHeader">ร้าน / บริษัท</div>
@@ -139,45 +119,339 @@
     <div id="listBody"></div>
   </div>
 </div>
-
 <script>
   var SHEET_ID = '18_tIGJqsuE-lUFoWE_6ixIDnNuD-cl1cdl1a4UiqOlE';
   var GID = '1075053497';
-  var MONTHS_EN = new Array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTHS_TH = { Jan:'ม.ค.', Feb:'ก.พ.', Mar:'มี.ค.', Apr:'เม.ย.', May:'พ.ค.', Jun:'มิ.ย.', Jul:'ก.ค.', Aug:'ส.ค.', Sep:'ก.ย.', Oct:'ต.ค.', Nov:'พ.ย.', Dec:'ธ.ค.' };
-
-  var allRows = new Array();
-  var activeMonths = new Array();
+  var allRows = [];
+  var activeMonths = [];
   var viewMode = 'monthly';
 
-  window.addEventListener('DOMContentLoaded', loadSheet);
-
-  function loadSheet() {
-    document.getElementById('updateTime').innerText = 'กำลังดึงข้อมูลล่าสุด...';
+  function loadData() {
+    document.getElementById('updateTime').innerText = 'กำลังโหลดข้อมูลจาก Google Sheets...';
     document.getElementById('errorBox').style.display = 'none';
-
-    var oldScript = document.getElementById('gvizScript');
-    if (oldScript) oldScript.remove();
-
-    var script = document.createElement('script');
-    script.id = 'gvizScript';
-    script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + GID + '&tqx=out:json;responseHandler:handleSheetData';
-    script.onerror = function() {
-      document.getElementById('updateTime').innerText = 'เชื่อมต่อไม่สำเร็จ';
+    var old = document.getElementById('gvizScript');
+    if (old) old.parentNode.removeChild(old);
+    var s = document.createElement('script');
+    s.id = 'gvizScript';
+    s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + GID + '&tqx=out:json;responseHandler:handleGvizResponse';
+    s.onerror = function() {
+      document.getElementById('updateTime').innerText = 'โหลดข้อมูลไม่สำเร็จ';
       document.getElementById('errorBox').style.display = 'block';
     };
-    document.body.appendChild(script);
+    document.body.appendChild(s);
   }
 
-  window.handleSheetData = function(response) {
+  window.handleGvizResponse = function(res) {
     try {
-      if (!response || response.status === 'error') {
-        throw new Error('Sheet access error');
+      if (!res || res.status === 'error') throw new Error('err');
+      var cols = res.table.cols || [];
+      var rows = res.table.rows || [];
+      var grid = [];
+      var cLabels = cols.map(function(c) { return (c.label || '').trim(); });
+      if (cLabels.some(function(x) { return x !== ''; })) grid.push(cLabels);
+
+      for (var r = 0; r < rows.length; r++) {
+        var cells = rows[r].c || [];
+        var arr = [];
+        for (var c = 0; c < cells.length; c++) {
+          var cell = cells[c];
+          arr.push((!cell || cell.v === null || cell.v === undefined) ? '' : String(cell.f || cell.v).trim());
+        }
+        grid.push(arr);
       }
 
-      var cols = response.table.cols || new Array();
-      var rows = response.table.rows || new Array();
+      var hIdx = 0;
+      for (var g = 0; g < grid.length; g++) {
+        if (grid[g].indexOf('ชื่อร้านค้า') !== -1) { hIdx = g; break; }
+      }
 
-      var grid = new Array();
-      var colLabels = new Array();
-      for (var c = 0; c < cols.length; c++) {
+      var headers = grid[hIdx];
+      var iStore = headers.indexOf('ชื่อร้านค้า');
+      var iCust = headers.indexOf('ชื่อลูกค้า');
+      var iCity = headers.indexOf('City');
+      var iSales = headers.indexOf('พนักงานขาย');
+      var iSeries = headers.indexOf('Series');
+      var iCode = headers.indexOf('Code');
+      var iProd = headers.indexOf('รายการสินค้า');
+
+      activeMonths = MONTHS_EN.filter(function(m) { return headers.indexOf(m) !== -1; });
+      var mIdx = {};
+      activeMonths.forEach(function(m) { mIdx[m] = headers.indexOf(m); });
+
+      var cStore = '', cCust = '', cCity = '', cSales = '', cSeries = '';
+      allRows = [];
+
+      for (var i = hIdx + 1; i < grid.length; i++) {
+        var row = grid[i];
+        var sVal = (row[iStore] || '').trim();
+        var pVal = (row[iProd] || '').trim();
+        if (sVal.toLowerCase().indexOf('total') !== -1 || sVal.indexOf('รวมทั้งหมด') !== -1) continue;
+
+        if (sVal !== '') {
+          cStore = sVal;
+          cCust = (row[iCust] || '').trim();
+          cCity = (row[iCity] || '').trim();
+          cSales = (row[iSales] || '').trim();
+        }
+        if ((row[iSeries] || '').trim() !== '') cSeries = (row[iSeries] || '').trim();
+
+        if (pVal !== '' && cStore !== '') {
+          var mData = {};
+          activeMonths.forEach(function(m) {
+            var numStr = (row[mIdx[m]] || '').replace(/,/g, '').replace(/\s+/g, '').trim();
+            mData[m] = (numStr === '' || numStr === '-') ? 0 : (parseFloat(numStr) || 0);
+          });
+          allRows.push({
+            store: cStore,
+            customer: cCust,
+            city: cCity,
+            sales: cSales,
+            series: (cSeries === '-' || cSeries === '') ? 'อื่นๆ' : cSeries,
+            code: (row[iCode] || '').trim(),
+            product: pVal,
+            months: mData
+          });
+        }
+      }
+
+      if (allRows.length === 0) throw new Error('empty');
+
+      var sel = document.getElementById('storeFilter');
+      var prev = sel.value;
+      var storeMap = {};
+      allRows.forEach(function(d) { storeMap[d.store] = true; });
+      var storeNames = Object.keys(storeMap).sort();
+
+      sel.innerHTML = '';
+      var oAll = document.createElement('option');
+      oAll.value = 'ALL';
+      oAll.textContent = 'ทุกร้านค้า (All)';
+      sel.appendChild(oAll);
+      storeNames.forEach(function(st) {
+        var o = document.createElement('option');
+        o.value = st;
+        o.textContent = st;
+        sel.appendChild(o);
+      });
+      if (storeMap[prev]) sel.value = prev;
+
+      var now = new Date();
+      document.getElementById('updateTime').innerText = 'อัปเดตล่าสุด: ' + now.toLocaleDateString('th-TH', { day:'numeric', month:'short', year:'numeric' }) + ' เวลา ' + now.toLocaleTimeString('th-TH');
+      document.getElementById('liveMonthCount').innerText = 'Live (' + activeMonths.length + ' เดือน)';
+      render();
+    } catch (e) {
+      document.getElementById('updateTime').innerText = 'โหลดข้อมูลไม่สำเร็จ';
+      document.getElementById('errorBox').style.display = 'block';
+    }
+  };
+
+  function setMode(m) {
+    viewMode = m;
+    document.getElementById('tabMonthly').classList.toggle('active', m === 'monthly');
+    document.getElementById('tabProduct').classList.toggle('active', m === 'product');
+    document.getElementById('tabStore').classList.toggle('active', m === 'store');
+    render();
+  }
+
+  function fmtShort(n) {
+    if (Math.abs(n) >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+    if (Math.abs(n) >= 1000) return Math.round(n / 1000) + 'k';
+    return Math.round(n).toString();
+  }
+
+  function fmtBaht(n) {
+    return (n < 0 ? '-' : '') + '฿' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  }
+
+  function rowTotal(d) {
+    var sum = 0;
+    for (var i = 0; i < activeMonths.length; i++) sum += d.months[activeMonths[i]];
+    return sum;
+  }
+
+  function render() {
+    var st = document.getElementById('storeFilter').value;
+    var data = st === 'ALL' ? allRows : allRows.filter(function(d) { return d.store === st; });
+
+    var mSums = {};
+    activeMonths.forEach(function(m) { mSums[m] = 0; });
+    var grand = 0;
+    var storesMap = {};
+    var prodsMap = {};
+
+    data.forEach(function(d) {
+      var s = rowTotal(d);
+      grand += s;
+      activeMonths.forEach(function(m) { mSums[m] += d.months[m]; });
+      if (s !== 0) {
+        storesMap[d.store] = true;
+        prodsMap[d.product] = true;
+      }
+    });
+
+    var mCount = activeMonths.filter(function(m) { return mSums[m] !== 0; }).length || 1;
+    document.getElementById('kpiTotal').innerText = fmtBaht(grand);
+    document.getElementById('kpiAvg').innerText = fmtBaht(grand / mCount);
+
+    if (st === 'ALL') {
+      document.getElementById('kpiCard2Title').innerText = 'ร้านค้าคู่ค้า';
+      document.getElementById('kpiCard2Val').innerText = Object.keys(storesMap).length + ' ร้านค้า';
+      document.getElementById('kpiCard3Title').innerText = 'รายการสินค้าที่ขาย';
+      document.getElementById('kpiCard3Val').innerText = Object.keys(prodsMap).length + ' รายการ';
+    } else {
+      document.getElementById('kpiCard2Title').innerText = 'สินค้าที่ร้านสั่งซื้อ';
+      document.getElementById('kpiCard2Val').innerText = Object.keys(prodsMap).length + ' รายการ';
+      document.getElementById('kpiCard3Title').innerText = 'พนักงานขายดูแล';
+      document.getElementById('kpiCard3Val').innerText = (data.length && data[0].sales) ? data[0].sales : '-';
+    }
+
+    var chartEl = document.getElementById('barChart');
+    chartEl.innerHTML = '';
+    var items = [];
+
+    if (viewMode === 'monthly' || viewMode === 'store') {
+      items = activeMonths.map(function(m) { return { label: MONTHS_TH[m] || m, val: mSums[m] }; });
+    } else {
+      var pMap = {};
+      data.forEach(function(d) {
+        var k = d.code || d.product;
+        pMap[k] = (pMap[k] || 0) + rowTotal(d);
+      });
+      items = Object.keys(pMap).filter(function(k) { return pMap[k] > 0; })
+        .sort(function(a, b) { return pMap[b] - pMap[a]; })
+        .slice(0, 8)
+        .map(function(k) { return { label: k, val: pMap[k] }; });
+    }
+
+    var maxV = items.reduce(function(mx, it) { return it.val > mx ? it.val : mx; }, 1);
+    items.forEach(function(it) {
+      var pct = it.val > 0 ? Math.max((it.val / maxV) * 100, 3) : 2;
+      var col = document.createElement('div');
+      col.className = 'bar-col';
+      var t = document.createElement('div');
+      t.className = 'bar-top-label';
+      t.textContent = it.val !== 0 ? fmtShort(it.val) : '0';
+      var f = document.createElement('div');
+      f.className = 'bar-fill';
+      f.style.height = pct + '%';
+      var b = document.createElement('div');
+      b.className = 'bar-bottom-label';
+      b.textContent = it.label;
+      col.appendChild(t); col.appendChild(f); col.appendChild(b);
+      chartEl.appendChild(col);
+    });
+
+    var listBody = document.getElementById('listBody');
+    listBody.innerHTML = '';
+
+    if (st !== 'ALL' || viewMode === 'product') {
+      document.getElementById('listTitle').innerText = st !== 'ALL' ? 'รายการสินค้าของ ' + st : 'รายละเอียดแยกตามสินค้า';
+      document.getElementById('colNameHeader').innerText = 'สินค้า / Series';
+      var pGrp = {};
+      data.forEach(function(d) {
+        if (!pGrp[d.product]) pGrp[d.product] = { product: d.product, code: d.code, series: d.series, total: 0 };
+        pGrp[d.product].total += rowTotal(d);
+      });
+      Object.keys(pGrp).map(function(k) { return pGrp[k]; })
+        .filter(function(x) { return x.total !== 0; })
+        .sort(function(a, b) { return b.total - a.total; })
+        .forEach(function(p) {
+          var row = document.createElement('div');
+          row.className = 'list-row';
+          var info = document.createElement('div');
+          info.className = 'row-info';
+          var main = document.createElement('div');
+          main.className = 'row-main';
+          var tag = document.createElement('span');
+          tag.className = 'tag-series';
+          tag.textContent = p.series;
+          main.appendChild(tag);
+          main.appendChild(document.createTextNode(p.product));
+          var sub = document.createElement('div');
+          sub.className = 'row-sub';
+          sub.textContent = 'รหัสสินค้า: ' + (p.code || '-');
+          info.appendChild(main); info.appendChild(sub);
+
+          var nums = document.createElement('div');
+          nums.className = 'row-nums';
+          var avg = document.createElement('div');
+          avg.className = 'num-avg';
+          avg.textContent = fmtBaht(p.total / mCount);
+          var tot = document.createElement('div');
+          tot.className = 'num-tot';
+          tot.textContent = fmtBaht(p.total);
+          nums.appendChild(avg); nums.appendChild(tot);
+
+          row.appendChild(info); row.appendChild(nums);
+          listBody.appendChild(row);
+        });
+    } else {
+      document.getElementById('listTitle').innerText = 'รายละเอียดแยกตามร้านค้า (แตะที่ร้านเพื่อดูสินค้า)';
+      document.getElementById('colNameHeader').innerText = 'ร้าน / บริษัท';
+      var sGrp = {};
+      data.forEach(function(d) {
+        if (!sGrp[d.store]) sGrp[d.store] = { store: d.store, customer: d.customer, city: d.city, sales: d.sales, total: 0 };
+        sGrp[d.store].total += rowTotal(d);
+      });
+      Object.keys(sGrp).map(function(k) { return sGrp[k]; })
+        .filter(function(x) { return x.total !== 0; })
+        .sort(function(a, b) { return b.total - a.total; })
+        .forEach(function(s) {
+          var row = document.createElement('div');
+          row.className = 'list-row clickable';
+          row.onclick = function() {
+            document.getElementById('storeFilter').value = s.store;
+            document.getElementById('btnClearStore').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+          };
+          var info = document.createElement('div');
+          info.className = 'row-info';
+          var main = document.createElement('div');
+          main.className = 'row-main';
+          var tag = document.createElement('span');
+          tag.className = 'tag-purple';
+          tag.textContent = s.store;
+          main.appendChild(tag);
+          main.appendChild(document.createTextNode(' ' + s.customer));
+          var sub = document.createElement('div');
+          sub.className = 'row-sub';
+          sub.textContent = s.city + ' • ' + s.sales;
+          info.appendChild(main); info.appendChild(sub);
+
+          var nums = document.createElement('div');
+          nums.className = 'row-nums';
+          var avg = document.createElement('div');
+          avg.className = 'num-avg';
+          avg.textContent = fmtBaht(s.total / mCount);
+          var tot = document.createElement('div');
+          tot.className = 'num-tot';
+          tot.textContent = fmtBaht(s.total);
+          nums.appendChild(avg); nums.appendChild(tot);
+
+          row.appendChild(info); row.appendChild(nums);
+          listBody.appendChild(row);
+        });
+    }
+  }
+
+  document.getElementById('btnRefresh').onclick = loadData;
+  document.getElementById('tabMonthly').onclick = function() { setMode('monthly'); };
+  document.getElementById('tabProduct').onclick = function() { setMode('product'); };
+  document.getElementById('tabStore').onclick = function() { setMode('store'); };
+  document.getElementById('storeFilter').onchange = function() {
+    document.getElementById('btnClearStore').style.display = (this.value === 'ALL') ? 'none' : 'inline-block';
+    render();
+  };
+  document.getElementById('btnClearStore').onclick = function() {
+    document.getElementById('storeFilter').value = 'ALL';
+    this.style.display = 'none';
+    render();
+  };
+
+  loadData();
+</script>
+</body>
+</html>
