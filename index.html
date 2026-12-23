@@ -2,188 +2,180 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>All For Pet Dashboard</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Pivot Dashboard</title>
+  <!-- เรียกใช้ Tailwind CSS สำหรับจัดหน้าจอมือถือ -->
+  <script src="https://tailwindcss.com"></script>
+  <!-- เรียกใช้ SheetJS สำหรับอ่านไฟล์ Excel -->
+  <script src="https://sheetjs.com"></script>
+  <!-- เรียกใช้ Chart.js สำหรับวาดกราฟ -->
   <script src="https://jsdelivr.net"></script>
-  <style>
-    :root { --primary: #1d4ed8; --primary-light: #3b82f6; --bg: #f1f5f9; --card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0; --green: #16a34a; --orange: #ea580c; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body { background-color: var(--bg); color: var(--text-main); padding-bottom: 30px; }
-    .header { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white; padding: 18px 16px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
-    .header h1 { font-size: 1.25rem; font-weight: 600; }
-    .status { font-size: 0.78rem; opacity: 0.95; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; display: inline-block; flex-shrink: 0; }
-    .dot.ok { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-    .dot.err { background: #f87171; }
-    .btn-refresh { background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3); color: white; padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
-    .container { max-width: 680px; margin: -12px auto 0; padding: 0 12px; }
-    .card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 12px; border: 1px solid rgba(226, 232, 240, 0.7); }
-    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .filter-group label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 500; }
-    .filter-group select, .filter-group input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; background: #f8fafc; color: var(--text-main); outline: none; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-card { background: var(--card); border-radius: 14px; padding: 12px 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); border: 1px solid rgba(226, 232, 240, 0.7); }
-    .kpi-title { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
-    .kpi-val { font-size: 1.05rem; font-weight: 700; }
-    .val-blue { color: var(--primary); }
-    .val-green { color: var(--green); }
-    .val-orange { color: var(--orange); }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: 0.95rem; font-weight: 600; }
-    .seg-control { display: flex; background: #f1f5f9; padding: 3px; border-radius: 9px; }
-    .seg-btn { border: none; background: transparent; padding: 5px 10px; font-size: 0.75rem; border-radius: 7px; color: var(--text-muted); cursor: pointer; font-weight: 500; }
-    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-    .chart-wrap { position: relative; height: 220px; width: 100%; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-    .tab-btn { border: none; background: transparent; padding: 8px 4px; font-size: 0.82rem; border-radius: 9px; color: var(--text-muted); font-weight: 500; cursor: pointer; }
-    .tab-btn.active { background: #fff; color: var(--primary); font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--border); }
-    .list-item:last-child { border-bottom: none; }
-    .item-main { flex: 1; padding-right: 10px; }
-    .item-title { font-size: 0.88rem; font-weight: 500; color: var(--text-main); line-height: 1.35; }
-    .item-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
-    .badge { display: inline-block; background: #eff6ff; color: var(--primary); padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 500; margin-right: 4px; }
-    .item-right { text-align: right; white-space: nowrap; }
-    .item-price { font-size: 0.92rem; font-weight: 600; color: var(--primary); }
-    .item-qty { font-size: 0.74rem; color: var(--green); margin-top: 2px; }
-    .empty-state { text-align: center; padding: 24px 10px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
-  </style>
 </head>
-<body>
-  <div class="header">
-    <div>
-      <h1>All For Pet Dashboard</h1>
-      <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">กำลังเชื่อมต่อ Google Sheet...</span></div>
-    </div>
-    <button class="btn-refresh" onclick="initDashboard()">↻ รีเฟรช</button>
+<body class="bg-slate-100 text-slate-800 font-sans pb-10">
+
+  <!-- ส่วนหัว (Header) -->
+  <div class="bg-blue-600 text-white p-4 shadow-md sticky top-0 z-10">
+    <h1 class="text-lg font-bold">📊 สรุปข้อมูล Pivot Dashboard</h1>
+    <p class="text-xs text-blue-100">อัปโหลดไฟล์ Excel (.xlsx, .xls) เพื่อดูผลบนมือถือ</p>
   </div>
 
-  <div class="container">
-    <div class="card">
-      <div class="filter-grid">
-        <div class="filter-group">
-          <label>เดือน</label>
-          <select id="filterMonth" onchange="applyFilters()"><option value="ALL">ทุกเดือน</option></select>
-        </div>
-        <div class="filter-group">
-          <label>พนักงานขาย</label>
-          <select id="filterSales" onchange="applyFilters()"><option value="ALL">ทุกคน</option></select>
-        </div>
-        <div class="filter-group">
-          <label>Series</label>
-          <select id="filterSeries" onchange="applyFilters()"><option value="ALL">ทุก Series</option></select>
-        </div>
-        <div class="filter-group">
-          <label>ค้นหาร้านค้า</label>
-          <input type="text" id="filterStore" placeholder="พิมพ์ชื่อร้าน..." oninput="applyFilters()">
-        </div>
+  <div class="max-w-md mx-auto p-4 space-y-4">
+    
+    <!-- ปุ่มอัปโหลดไฟล์ -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <label class="block text-sm font-medium text-slate-700 mb-2">เลือกไฟล์ Pivot Excel ของคุณ</label>
+      <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" 
+        class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"/>
+    </div>
+
+    <!-- กล่องตัวเลือกคอลัมน์ (แสดงเมื่ออัปโหลดไฟล์แล้ว) -->
+    <div id="controls" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 uppercase">เลือกหมวดหมู่ (แกน X / แถว Pivot)</label>
+        <select id="labelCol" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-sm border"></select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 uppercase">เลือกตัวเลขที่ต้องการวัดผล (แกน Y / ค่า)</label>
+        <select id="valueCol" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-sm border"></select>
       </div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-title">ยอดขายรวม (บาท)</div>
-        <div class="kpi-val val-blue" id="kpiSales">0</div>
+    <!-- การ์ดแสดงผลรวม (KPI) -->
+    <div id="kpiSection" class="hidden grid grid-cols-2 gap-3">
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500">ยอดรวมทั้งหมด</p>
+        <p id="totalValue" class="text-xl font-bold text-blue-600 mt-1">0</p>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-title">จำนวนขาย (กล่อง)</div>
-        <div class="kpi-val val-green" id="kpiQty">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-title">ของแถม (กล่อง)</div>
-        <div class="kpi-val val-orange" id="kpiFree">0</div>
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500">จำนวนรายการ</p>
+        <p id="totalCount" class="text-xl font-bold text-emerald-600 mt-1">0</p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="chart-header">
-        <div class="chart-title">กราฟยอดขาย (บาท)</div>
-        <div class="seg-control">
-          <button class="seg-btn active" id="btnChartSeries" onclick="switchChart('series')">ตาม Series</button>
-          <button class="seg-btn" id="btnChartMonth" onclick="switchChart('month')">รายเดือน</button>
-        </div>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="salesChart"></canvas>
-      </div>
+    <!-- พื้นที่แสดงกราฟ -->
+    <div id="chartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-sm font-bold text-slate-700 mb-3">กราฟเปรียบเทียบข้อมูล</h2>
+      <canvas id="myChart" height="220"></canvas>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabStore" onclick="switchTab('store')">ตามร้านค้า</button>
-      <button class="tab-btn" id="tabProduct" onclick="switchTab('product')">ตามสินค้า</button>
-      <button class="tab-btn" id="tabBill" onclick="switchTab('bill')">รายการบิล</button>
+    <!-- ตารางสรุปข้อมูลแบบเลื่อนดูได้ -->
+    <div id="tableSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+      <h2 class="text-sm font-bold text-slate-700 mb-2">รายละเอียดข้อมูล</h2>
+      <table class="min-w-full text-xs text-left">
+        <thead id="tableHead" class="bg-slate-50 text-slate-600 font-semibold border-b"></thead>
+        <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
     </div>
 
-    <div class="card" id="listContainer">
-      <div class="empty-state">กำลังโหลดข้อมูล...</div>
-    </div>
   </div>
 
   <script>
-    const SHEET_ID = '1cpt8dIVh0dOUB3GRSSkA9u6oNnAJIVX6ZLeUG2LZl_Y';
-    const GID = '1280501315';
-
     let rawData = [];
-    let filteredData = [];
-    let currentChartMode = 'series';
-    let currentTab = 'store';
     let chartInstance = null;
 
-    function setStatus(type, text) {
-      const dot = document.getElementById('statusDot');
-      dot.className = 'dot ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
-      document.getElementById('statusText').innerText = text;
-    }
+    document.getElementById('excelFile').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
 
-    function showError(msg) {
-      setStatus('err', 'เชื่อมต่อไม่สำเร็จ');
-      document.getElementById('listContainer').innerHTML = '<div class="empty-state"><b>' + msg + '</b><br>ตรวจสอบว่าใน Google Sheet กดปุ่ม <b>แชร์ (Share)</b> และตั้งค่าเป็น <b>"ทุกคนที่มีลิงก์" (Anyone with the link)</b> แล้วหรือยังครับ</div>';
-    }
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const data = new Uint8Array(evt.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        
+        // อ่านข้อมูลจากชีตแรกสุด
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        // แปลงเป็น JSON โดยข้ามแถวว่าง
+        rawData = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
 
-    function initDashboard() {
-      setStatus('', 'กำลังดึงข้อมูลล่าสุด...');
-      const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&gid=' + GID + '&t=' + Date.now();
-      window.google = {
-        visualization: {
-          Query: {
-            setResponse: function(json) {
-              if (!json || json.status === 'error') {
-                showError('ไม่สามารถดึงข้อมูลได้ กรุณาเช็กสิทธิ์แชร์ไฟล์ Google Sheet');
-                return;
-              }
-              processTable(json.table);
-            }
-          }
+        // กรองแถว Grand Total ออกเพื่อไม่ให้กราฟเพี้ยน
+        rawData = rawData.filter(row => {
+          const firstVal = String(Object.values(row)[0]).toLowerCase();
+          return !firstVal.includes('grand total') && !firstVal.includes('รวมทั้งหมด') && firstVal.trim() !== '';
+        });
+
+        if (rawData.length > 0) {
+          setupSelectors(Object.keys(rawData[0]));
+        } else {
+          alert("ไม่พบข้อมูลตารางในชีตแรก กรุณาตรวจสอบไฟล์ Excel");
         }
       };
-      const old = document.getElementById('gvizScript');
-      if (old) old.remove();
-      const s = document.createElement('script');
-      s.id = 'gvizScript';
-      s.src = url;
-      s.onerror = function() { showError('เชื่อมต่อ Google Sheet ล้มเหลว'); };
-      document.body.appendChild(s);
+      reader.readAsArrayBuffer(file);
+    });
+
+    function setupSelectors(headers) {
+      const labelSelect = document.getElementById('labelCol');
+      const valueSelect = document.getElementById('valueCol');
+      labelSelect.innerHTML = '';
+      valueSelect.innerHTML = '';
+
+      headers.forEach((h, index) => {
+        labelSelect.add(new Option(h, h));
+        valueSelect.add(new Option(h, h));
+        if (index === 1) valueSelect.selectedIndex = 1; // เลือกคอลัมน์ที่ 2 เป็นค่าเริ่มต้น
+      });
+
+      document.getElementById('controls').classList.remove('hidden');
+      document.getElementById('kpiSection').classList.remove('hidden');
+      document.getElementById('chartSection').classList.remove('hidden');
+      document.getElementById('tableSection').classList.remove('hidden');
+
+      labelSelect.onchange = updateDashboard;
+      valueSelect.onchange = updateDashboard;
+      updateDashboard();
     }
 
-    function cleanNum(val) {
-      if (val === null || val === undefined || val === '-' || val === '') return 0;
-      if (typeof val === 'number') return val;
-      const n = parseFloat(String(val).replace(/,/g, '').trim());
-      return isNaN(n) ? 0 : n;
+    function updateDashboard() {
+      const labelKey = document.getElementById('labelCol').value;
+      const valueKey = document.getElementById('valueCol').value;
+
+      // จัดกลุ่มและรวมยอดข้อมูล
+      const grouped = {};
+      let grandSum = 0;
+
+      rawData.forEach(row => {
+        const label = row[labelKey] || 'ไม่ระบุ';
+        const num = parseFloat(String(row[valueKey]).replace(/,/g, '')) || 0;
+        grouped[label] = (grouped[label] || 0) + num;
+        grandSum += num;
+      });
+
+      const labels = Object.keys(grouped);
+      const values = Object.values(grouped);
+
+      // อัปเดตตัวเลข KPI
+      document.getElementById('totalValue').innerText = grandSum.toLocaleString('th-TH', { maximumFractionDigits: 2 });
+      document.getElementById('totalCount').innerText = labels.length.toLocaleString('th-TH');
+
+      // วาดกราฟแท่ง
+      const ctx = document.getElementById('myChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: valueKey,
+            data: values,
+            backgroundColor: '#3b82f6',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // สร้างตารางแสดงผล
+      document.getElementById('tableHead').innerHTML = `<tr><th class="py-2 px-2">${labelKey}</th><th class="py-2 px-2 text-right">${valueKey}</th></tr>`;
+      document.getElementById('tableBody').innerHTML = labels.map((lbl, i) => `
+        <tr>
+          <td class="py-2 px-2 font-medium">${lbl}</td>
+          <td class="py-2 px-2 text-right">${values[i].toLocaleString('th-TH', { maximumFractionDigits: 2 })}</td>
+        </tr>
+      `).join('');
     }
-
-    function getCellText(cell) {
-      if (!cell) return '';
-      if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
-        return String(cell.f).trim();
-      }
-      return (cell.v !== null && cell.v !== undefined) ? String(cell.v).trim() : '';
-    }
-
-    function processTable(table) {
-      const rows = table.rows || [];
-      rawData = [];
-
-      // โครงสร้างคอลัมน์ตามชีต Sales 2026:
-      // A(0): ชื่อลูกค้า | C(2): รายการสินค้า | F(5): ของแถม | G(6): จำนวน
+  </script>
+</body>
+</html>
