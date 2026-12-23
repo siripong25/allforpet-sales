@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sales Dashboard 2026</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://tailwindcss.com"></script>
   <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-12">
+<body class="bg-slate-100 text-slate-800 pb-12">
 
-  <!-- Header -->
-  <div class="bg-indigo-600 text-white p-4 shadow-md sticky top-0 z-20 flex justify-between items-center">
+  <!-- แถบด้านบน (Header) -->
+  <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-4 shadow-md sticky top-0 z-20 flex justify-between items-center">
     <div>
-      <h1 class="text-lg font-bold">📊 Sales Dashboard 2026</h1>
-      <p id="statusText" class="text-xs text-indigo-100">กำลังเชื่อมต่อ Google Sheets...</p>
+      <h1 class="text-lg font-bold tracking-tight">📊 Sales Dashboard 2026</h1>
+      <p id="statusText" class="text-xs text-indigo-100">กำลังเชื่อมต่อข้อมูล...</p>
     </div>
-    <button onclick="fetchGoogleSheet()" class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold py-2 px-3 rounded-lg shadow-sm active:scale-95 transition">
+    <button onclick="fetchGoogleSheet()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-medium py-2 px-3 rounded-xl backdrop-blur-sm active:scale-95 transition">
       🔄 รีเฟรช
     </button>
   </div>
@@ -24,41 +30,44 @@
   <div class="max-w-md mx-auto p-4 space-y-4">
 
     <!-- แจ้งเตือนกรณีโหลดข้อมูลไม่ได้ -->
-    <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-xs space-y-2">
-      <p class="font-bold">⚠️ ไม่สามารถดึงข้อมูลอัตโนมัติได้</p>
-      <p>กรุณาตรวจสอบว่าได้เปิดแชร์ Google Sheets เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว หรืออัปโหลดไฟล์ Excel (.xlsx) ด้านล่างแทน</p>
-      <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" class="block w-full text-xs text-slate-500 pt-2"/>
+    <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs space-y-2 shadow-sm">
+      <p class="font-bold text-sm">⚠️ ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ</p>
+      <p>กรุณาตรวจสอบว่าใน Google Sheets ได้กดปุ่ม <b>แชร์ (Share)</b> และเลือกเป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link)"</b> แล้ว</p>
+      <div class="pt-2 border-t border-red-200">
+        <p class="font-medium mb-1">หรือเลือกไฟล์ Excel (.xlsx) จากเครื่องเพื่อดูผลทันที:</p>
+        <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-red-100 file:text-red-700 font-medium"/>
+      </div>
     </div>
 
-    <!-- ตัวกรองข้อมูล (Filters) -->
-    <div id="filterSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+    <!-- กล่องตัวกรองข้อมูล (Filters) -->
+    <div id="filterSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
       <div class="flex justify-between items-center">
-        <span class="text-xs font-bold text-slate-600 uppercase">🔍 ตัวกรองข้อมูล</span>
-        <button onclick="resetFilters()" class="text-xs text-indigo-600 font-semibold">ล้างตัวกรอง</button>
+        <span class="text-xs font-bold text-slate-700">🔍 ตัวกรองข้อมูล</span>
+        <button onclick="resetFilters()" class="text-xs text-indigo-600 hover:underline font-medium">ล้างค่าทั้งหมด</button>
       </div>
       
-      <div class="grid grid-cols-2 gap-2">
+      <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[11px] font-medium text-slate-500">เดือน (Month)</label>
-          <select id="filterMonth" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
-            <option value="ALL">ทุกเดือน (Jan - Nov)</option>
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">เดือน (Month)</label>
+          <select id="filterMonth" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="ALL">ทุกเดือน</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-slate-500">พนักงานขาย</label>
-          <select id="filterSales" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">พนักงานขาย</label>
+          <select id="filterSales" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL">ทุกคน</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-slate-500">Series สินค้า</label>
-          <select id="filterSeries" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">Series สินค้า</label>
+          <select id="filterSeries" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL">ทุก Series</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-slate-500">ร้านค้า</label>
-          <select id="filterStore" class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-2 text-xs border">
+          <label class="block text-[11px] font-medium text-slate-500 mb-1">ร้านค้า</label>
+          <select id="filterStore" class="block w-full rounded-xl border-slate-200 bg-slate-50 p-2 text-xs border focus:ring-2 focus:ring-indigo-500 outline-none">
             <option value="ALL">ทุกร้านค้า</option>
           </select>
         </div>
@@ -67,47 +76,47 @@
 
     <!-- การ์ดสรุปยอด (KPIs) -->
     <div id="kpiSection" class="hidden grid grid-cols-2 gap-3">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs text-slate-500">ยอดขายรวม (บาท)</p>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+        <p class="text-xs text-slate-500">ยอดขายสุทธิ (บาท)</p>
         <p id="kpiSales" class="text-xl font-bold text-indigo-600 mt-1">0</p>
       </div>
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <p class="text-xs text-slate-500">จำนวนร้านค้าที่มียอด</p>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+        <p class="text-xs text-slate-500">ร้านค้าที่มียอดขาย</p>
         <p id="kpiStores" class="text-xl font-bold text-emerald-600 mt-1">0</p>
       </div>
     </div>
 
     <!-- กราฟยอดขายรายเดือน -->
-    <div id="monthChartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <h2 class="text-sm font-bold text-slate-700 mb-3">📈 แนวโน้มยอดขายรายเดือน</h2>
+    <div id="monthChartSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+      <h2 class="text-sm font-bold text-slate-700 mb-3">📈 ยอดขายรายเดือน</h2>
       <canvas id="monthChart" height="190"></canvas>
     </div>
 
     <!-- กราฟสัดส่วนตาม Series -->
-    <div id="seriesChartSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <h2 class="text-sm font-bold text-slate-700 mb-3">🍩 สัดส่วนยอดขายตาม Series</h2>
+    <div id="seriesChartSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+      <h2 class="text-sm font-bold text-slate-700 mb-3">🍩 สัดส่วนตาม Series</h2>
       <div class="max-w-[240px] mx-auto">
         <canvas id="seriesChart"></canvas>
       </div>
     </div>
 
-    <!-- ตารางอันดับร้านค้า / สินค้า -->
-    <div id="tableSection" class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+    <!-- ตารางอันดับ -->
+    <div id="tableSection" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
       <div class="flex justify-between items-center mb-3">
-        <h2 class="text-sm font-bold text-slate-700">🏆 สรุปยอดขายแยกตาม</h2>
-        <select id="groupBySelect" class="rounded-lg border-slate-300 bg-slate-50 px-2 py-1 text-xs border font-semibold text-indigo-600">
-          <option value="store">ร้านค้า (Top Stores)</option>
-          <option value="product">รายการสินค้า (Top Products)</option>
-          <option value="sales">พนักงานขาย</option>
-          <option value="city">จังหวัด (City)</option>
+        <h2 class="text-sm font-bold text-slate-700">🏆 จัดอันดับยอดขาย</h2>
+        <select id="groupBySelect" class="rounded-xl border-slate-200 bg-indigo-50 px-2.5 py-1.5 text-xs border font-semibold text-indigo-700 outline-none">
+          <option value="store">แยกตามร้านค้า</option>
+          <option value="product">แยกตามสินค้า</option>
+          <option value="sales">แยกตามพนักงานขาย</option>
+          <option value="city">แยกตามจังหวัด</option>
         </select>
       </div>
-      <div class="overflow-x-auto max-h-80 overflow-y-auto">
+      <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-slate-100">
         <table class="min-w-full text-xs text-left">
           <thead class="bg-slate-50 text-slate-600 font-semibold border-b sticky top-0">
             <tr>
-              <th class="py-2 px-2">รายการ</th>
-              <th class="py-2 px-2 text-right">ยอดขาย</th>
+              <th class="py-2.5 px-3">รายการ</th>
+              <th class="py-2.5 px-3 text-right">ยอดขาย (บาท)</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
@@ -170,10 +179,9 @@
     });
 
     function parsePivotData(sheet) {
-      // อ่านข้อมูลแบบ Array of Arrays เพื่อหาแถวหัวตารางอัตโนมัติ
       const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
       let headerIdx = rows.findIndex(r => r.some(c => String(c).trim() === 'ชื่อร้านค้า'));
-      if (headerIdx === -1) headerIdx = 3; // แถวที่ 4 (index 3)
+      if (headerIdx === -1) headerIdx = 3;
 
       const headers = rows[headerIdx].map(h => String(h).trim());
       const colMap = {
@@ -191,26 +199,9 @@
       const monthColIdx = {};
       activeMonths.forEach(m => monthColIdx[m] = headers.indexOf(m));
 
-      // ตัวแปรสำหรับเติมค่าลงมาในเซลล์ว่างของ Pivot Table (Forward Fill)
       let curStore = '', curCustomer = '', curCity = '', curSales = '', curType = '', curSeries = '';
       cleanData = [];
 
       for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i];
         const rawStore = String(r[colMap.store] || '').trim();
-        const rawProduct = String(r[colMap.product] || '').trim();
-
-        // ข้ามแถวสรุป Total ของแต่ละร้านค้า และ Grand Total ด้านล่างสุด
-        if (rawStore.toLowerCase().includes('total') || rawStore.includes('รวมทั้งหมด')) {
-          continue;
-        }
-
-        if (rawStore !== '') {
-          curStore = rawStore;
-          curCustomer = String(r[colMap.customer] || '').trim();
-          curCity = String(r[colMap.city] || '').trim();
-          curSales = String(r[colMap.sales] || '').trim();
-        }
-        if (String(r[colMap.type] || '').trim() !== '') curType = String(r[colMap.type]).trim();
-        if (String(r[colMap.series] || '').trim() !== '') curSeries = String(r[colMap.series]).trim();
-
