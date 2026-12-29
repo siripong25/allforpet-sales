@@ -58,6 +58,7 @@ const DIM={s:[0,'shops','ทุกร้านค้า'],y:[3,'types','ทุ�
 const TABS=[['o','ภาพรวม',2],['s','ร้านค้า',0],['p','ผู้ชำระเงิน',1],['n','พนักงานขาย',5],['d','สินค้า',2]];
 let tab='o',limit=10;
 const opt=(t,v)=>new Option(t,v);
+const short=v=>{const a=Math.abs(v);return a>=999500?(v/1e6).toFixed(1)+'M':a>=1000?Math.round(v/1000)+'K':String(Math.round(v))};
 const val=r=>$('m').value===''?r[4].reduce((a,b)=>a+b,0):r[4][+$('m').value];
 function draw(){
  const rows=D.rows.filter(r=>Object.keys(DIM).every(k=>$(k).value===''||r[DIM[k][0]]==$(k).value));
@@ -69,7 +70,7 @@ function draw(){
  $('kpi').innerHTML=[['ร้านค้า',0],['ผู้ชำระเงิน',1],['สินค้า',2]].map(([n,c])=>`<div><b>${new Set(act.map(r=>r[c])).size}</b><span>${n}</span></div>`).join('');
  const mon=MN.slice(0,last+1).map((_,i)=>rows.reduce((a,r)=>a+r[4][i],0)),mx=Math.max(1,...mon);
  $('chart').replaceChildren(...mon.map((v,i)=>{const b=document.createElement('button');b.className=$('m').value===String(i)?'on':'';
-  b.innerHTML=`<span>${(v/1e6).toFixed(1)}</span><i style="height:${Math.max(0,v/mx*75)}%"></i><span>${MN[i]}</span>`;
+  b.innerHTML=`<span>${short(v)}</span><i style="height:${Math.max(0,v/mx*75)}%"></i><span>${MN[i]}</span>`;
   b.setAttribute('aria-label',MN[i]+' '+F(v));b.onclick=()=>{$('m').value=$('m').value===String(i)?'':i;draw()};return b}));
  const [key,,col]=TABS.find(t=>t[0]===tab),names={0:D.shops,1:D.payers,2:D.products,5:D.sales}[col],g=new Map();
  act.forEach(r=>g.set(r[col],(g.get(r[col])||0)+val(r)));
