@@ -1,7 +1,7 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ยอดขาย Cat's taste 2026</title>
+<title>Cat's taste 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fffbe8;--card:#fff;--ink:#17405c;--mute:#526f85;--line:#d8ebf7;--fish:#f5d65c;--sea:#1f6f9f;--bar:#9ed3f2;--head:#c4e6fa;--on:#fff0a8}
@@ -36,12 +36,12 @@ nav button[aria-pressed=true]{background:var(--on);color:var(--ink)}
 .th{float:left;width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;margin-right:10px}
 .r{overflow:hidden}.r em{clear:both}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
-<header><div><h1>ยอดขาย Cat's taste 2026</h1><p id="total"></p><p id="scope"></p></div></header>
+<header><div><h1>Cat's taste 2026</h1><p id="total"></p><p id="scope"></p></div></header>
 <main>
 <div class="f">
-<select id="s" aria-label="ร้านค้า"></select><select id="p" aria-label="ผู้ชำระเงิน"></select>
+<select id="s" aria-label="ร้านค้า"></select>
 <select id="m" aria-label="เดือน"></select><select id="y" aria-label="ประเภทสินค้า"></select>
-<select id="n" aria-label="พนักงานขาย" style="grid-column:1/-1"></select>
+<select id="n" aria-label="พนักงานขาย"></select>
 <button id="reset">ล้างตัวกรอง</button>
 </div>
 <div id="over"><section class="k" id="kpi"></section><section><h2>ยอดขายรายเดือน</h2><div id="chart"></div><small>แตะแท่งกราฟเพื่อเลือกเดือน</small></section></div>
@@ -54,7 +54,7 @@ const $=i=>document.getElementById(i),F=v=>Math.round(v).toLocaleString('en-US')
 const MN='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' ');
 let last=0;
 const setLast=()=>last=D.rows.reduce((a,r)=>Math.max(a,r[4].reduce((x,v,i)=>v?i:x,0)),0);
-const DIM={s:[0,'shops','ทุกร้านค้า'],p:[1,'payers','ทุกผู้ชำระเงิน'],y:[3,'types','ทุกประเภท'],n:[5,'sales','ทุกพนักงานขาย']};
+const DIM={s:[0,'shops','ทุกร้านค้า'],y:[3,'types','ทุกประเภท'],n:[5,'sales','ทุกพนักงานขาย']};
 const TABS=[['o','ภาพรวม',2],['s','ร้านค้า',0],['p','ผู้ชำระเงิน',1],['n','พนักงานขาย',5],['d','สินค้า',2]];
 let tab='o',limit=10;
 const opt=(t,v)=>new Option(t,v);
@@ -62,7 +62,7 @@ const val=r=>$('m').value===''?r[4].reduce((a,b)=>a+b,0):r[4][+$('m').value];
 function draw(){
  const rows=D.rows.filter(r=>Object.keys(DIM).every(k=>$(k).value===''||r[DIM[k][0]]==$(k).value));
  const act=rows.filter(r=>val(r)!==0),total=act.reduce((a,r)=>a+val(r),0);
- $('total').textContent='฿'+F(total);
+ $('total').textContent=F(total);
  $('scope').textContent=$('m').value===''?'ม.ค. – '+MN[last]:MN[+$('m').value];
  if(warn)$('scope').textContent+=' ('+warn+')';
  $('over').hidden=tab!=='o';
@@ -81,11 +81,11 @@ function draw(){
   const b=document.createElement('button');b.className='r';
   b.innerHTML=`<div><span></span><b>${F(v)}</b></div><small></small><em style="width:${Math.max(0,v/top*100)}%"></em>`;
   b.querySelector('span').textContent=n+'. '+names[i];
-  b.querySelector('small').textContent=(total>0?(v/total*100).toFixed(1)+'% ของยอดที่เลือก':'')+(col===2?', '+D.info[i]:', แตะเพื่อดูสินค้า');
+  b.querySelector('small').textContent=(total>0?(v/total*100).toFixed(1)+'% ของยอดที่เลือก':'')+(col===2?', '+D.info[i]:col===1?'':', แตะเพื่อดูสินค้า');
   if(col===2){const m=new Image();m.className='th';m.alt='';let png=false;
    m.onerror=()=>{if(png)m.remove();else{png=true;m.src='images/'+D.img[i]+'.png'}};
    m.src='images/'+D.img[i]+'.jpg';b.prepend(m)}
-  if(col!==2)b.onclick=()=>{$({0:'s',1:'p',5:'n'}[col]).value=i;go('d')};
+  if(col===0||col===5)b.onclick=()=>{$({0:'s',5:'n'}[col]).value=i;go('d')};
   return b}));
  if(!a.length)$('list').textContent='ไม่พบรายการ ลองเปลี่ยนคำค้นหรือล้างตัวกรอง';
  $('more').hidden=a.length<=limit;
@@ -93,9 +93,9 @@ function draw(){
 function go(t){tab=t;limit=10;$('q').value='';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));draw();scrollTo(0,0)}
 document.querySelector('nav').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-['s','p','m','y','n'].forEach(k=>$(k).onchange=()=>{limit=10;draw()});
+['s','m','y','n'].forEach(k=>$(k).onchange=()=>{limit=10;draw()});
 $('q').oninput=draw;$('more').onclick=()=>{limit+=20;draw()};
-$('reset').onclick=()=>{['s','p','m','y','n'].forEach(k=>$(k).value='');$('q').value='';draw()};
+$('reset').onclick=()=>{['s','m','y','n'].forEach(k=>$(k).value='');$('q').value='';draw()};
 function build(j){
  const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
  j=j.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[clean(k),v])));
